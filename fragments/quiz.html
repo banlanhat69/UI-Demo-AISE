@@ -1,0 +1,136 @@
+<!-- ============================================ -->
+<!-- QUIZ SCREEN                                  -->
+<!-- ============================================ -->
+<section class="quiz-screen-9345" id="quiz-screen-9345" aria-label="Interactive Quiz">
+
+    <!-- Quiz Top Bar: Progress + Quit -->
+    <div class="quiz-topbar-9345">
+        <button class="quiz-quit-btn-9345" id="quiz-quit-btn-9345" aria-label="Quit quiz">
+            <i class="fas fa-times-circle"></i> Quit
+        </button>
+
+        <div class="quiz-progress-block-9345">
+            <div class="quiz-progress-meta-9345">
+                <span class="quiz-progress-label-9345">🚀 Science Quiz</span>
+                <span class="quiz-progress-fraction-9345" id="quiz-fraction-9345">Question 3 of 10</span>
+            </div>
+            <div class="quiz-progress-track-9345" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress">
+                <div class="quiz-progress-fill-9345" id="quiz-progress-fill-9345" style="width: 20%;"></div>
+            </div>
+        </div>
+
+        <div class="quiz-score-chip-9345" id="quiz-score-chip-9345" aria-label="Current score">
+            ⭐ <span id="quiz-score-display-9345">60</span> pts
+        </div>
+    </div>
+
+    <!-- Main Quiz Content -->
+    <div class="quiz-main-9345">
+
+        <!-- Subject + Question Card -->
+        <div>
+            <div class="quiz-subject-tag-9345"><i class="fas fa-flask"></i> 🌐 Geography — Oceans</div>
+        </div>
+
+        <div class="quiz-question-card-9345" id="quiz-question-card-9345">
+            <div class="quiz-question-number-9345" id="quiz-q-number-9345">Question 3 of 10</div>
+            <div class="quiz-question-text-9345" id="quiz-question-text-9345" style="opacity: 1; transition: opacity 0.3s;">What is the largest ocean on Earth?</div>
+        </div>
+
+        <!-- Answer Cards Grid -->
+        <div class="quiz-answers-grid-9345" id="quiz-answers-grid-9345" role="list">
+
+            <div class="quiz-answer-card-9345" id="ans-a-9345" data-answer="a" role="listitem" tabindex="0" aria-label="Answer A: Jupiter" style="background: linear-gradient(135deg, #fff, #fff0f9); border-color: var(--nb-black-9345);">
+                <div class="answer-letter-badge-9345" style="background: var(--nb-pink-9345);">A</div>
+                <div class="answer-text-9345">Atlantic Ocean</div>
+                <div class="answer-result-icon-9345" id="icon-a-9345" style="display: none;"></div>
+            </div>
+
+            <div class="quiz-answer-card-9345" id="ans-b-9345" data-answer="b" role="listitem" tabindex="0" aria-label="Answer B: Mars" style="background: linear-gradient(135deg, #fff, #fff9e6); border-color: var(--nb-black-9345);">
+                <div class="answer-letter-badge-9345" style="background: var(--nb-yellow-9345);">B</div>
+                <div class="answer-text-9345">Indian Ocean</div>
+                <div class="answer-result-icon-9345" id="icon-b-9345" style="display: none;"></div>
+            </div>
+
+            <div class="quiz-answer-card-9345" id="ans-c-9345" data-answer="c" role="listitem" tabindex="0" aria-label="Answer C: Venus" style="background: linear-gradient(135deg, #fff, #f0f9ff); border-color: var(--nb-black-9345);">
+                <div class="answer-letter-badge-9345" style="background: var(--nb-blue-9345);">C</div>
+                <div class="answer-text-9345">Pacific Ocean</div>
+                <div class="answer-result-icon-9345" id="icon-c-9345" style="display: none;"></div>
+            </div>
+
+            <div class="quiz-answer-card-9345" id="ans-d-9345" data-answer="d" role="listitem" tabindex="0" aria-label="Answer D: Saturn" style="background: linear-gradient(135deg, #fff, #f5f0ff); border-color: var(--nb-black-9345);">
+                <div class="answer-letter-badge-9345" style="background: var(--nb-purple-9345);">D</div>
+                <div class="answer-text-9345">Arctic Ocean</div>
+                <div class="answer-result-icon-9345" id="icon-d-9345" style="display: none;"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- AI Assistant Section -->
+    <div class="ai-assistant-section-9345">
+        <div class="ai-assistant-wrapper-9345">
+            <div class="ai-character-9345">
+                <div class="ai-character-bubble-9345" id="ai-character-9345" title="Ask Cosmo for a hint!" aria-label="AI Assistant Cosmo">
+                    🤖
+                </div>
+                <div class="ai-character-name-9345">Cosmo AI</div>
+            </div>
+
+            <div class="ai-chat-bubble-9345" id="ai-chat-bubble-9345">
+                <div class="ai-bubble-header-9345">
+                    <div class="ai-bubble-status-dot-9345" id="ai-status-dot-9345" style="background: var(--nb-green-9345);"></div>
+                    <span class="ai-bubble-title-9345" id="ai-bubble-title-9345">Cosmo is ready to help!</span>
+                </div>
+                <div class="ai-message-9345" id="ai-message-9345">
+                    <div class="ai-typing-9345" id="ai-typing-9345" style="display: none;">
+                        <div class="ai-typing-dot-9345"></div>
+                        <div class="ai-typing-dot-9345"></div>
+                        <div class="ai-typing-dot-9345"></div>
+                    </div>
+                    <span id="ai-message-text-9345" style="display: block; flex-direction: column; gap: 0.5rem;">🚀 Think it through! Remember what we learned last time. You're doing amazing! 💪</span>
+                </div>
+                <button class="ai-hint-btn-9345" id="ai-hint-btn-9345" aria-label="Get a hint from Cosmo" style="display: inline-flex;">💡 Need a Hint?</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Next Question Button -->
+    <div class="quiz-bottom-bar-9345">
+        <button class="quiz-next-btn-9345" id="quiz-next-btn-9345" aria-label="Go to next question" aria-disabled="true">
+            <i class="fas fa-arrow-right"></i>
+            Next Question
+            <span id="next-btn-xp-9345" style="background: var(--nb-orange-9345); color: var(--nb-black-9345); border: 2px solid var(--nb-black-9345); border-radius: 12px; padding: 0.2rem 0.6rem; font-size: 0.65rem; display: none;">+20 XP</span>
+        </button>
+    </div>
+
+    <!-- Results Screen (hidden initially) -->
+    <div class="quiz-result-screen-9345" id="quiz-result-screen-9345" aria-live="polite">
+        <div class="result-trophy-9345" id="result-trophy-9345">🏆</div>
+        <div class="result-title-9345" id="result-title-9345">Quiz Complete!</div>
+        <div style="font-size: 1rem; font-weight: 600; color: #555; max-width: 360px; line-height: 1.5;" id="result-subtitle-9345">
+            Amazing work, KiddoKing! Cosmo is super proud of you! 🚀
+        </div>
+        <div class="result-score-card-9345">
+            <div class="result-score-big-9345" id="result-score-big-9345">8/10</div>
+            <div class="result-score-label-9345">Correct Answers</div>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center;">
+                <div style="background: var(--nb-yellow-9345); border: 3px solid var(--nb-black-9345); border-radius: 12px; padding: 0.6rem 1.2rem; font-family: 'Lexend Mega', sans-serif; font-size: 0.7rem; font-weight: 900; box-shadow: 3px 3px 0 var(--nb-black-9345);">
+                    ⭐ +<span id="result-xp-9345">160</span> XP
+                </div>
+                <div style="background: var(--nb-green-9345); border: 3px solid var(--nb-black-9345); border-radius: 12px; padding: 0.6rem 1.2rem; font-family: 'Lexend Mega', sans-serif; font-size: 0.7rem; font-weight: 900; box-shadow: 3px 3px 0 var(--nb-black-9345);">
+                    🏅 Quiz King Badge
+                </div>
+            </div>
+        </div>
+        <div class="result-actions-9345">
+            <button class="result-btn-primary-9345" id="result-retry-btn-9345">
+                <i class="fas fa-redo" style="margin-right: 0.5rem;"></i> Try Again
+            </button>
+            <button class="result-btn-secondary-9345" id="result-home-btn-9345">
+                <i class="fas fa-home" style="margin-right: 0.5rem;"></i> Dashboard
+            </button>
+        </div>
+    </div>
+
+</section>

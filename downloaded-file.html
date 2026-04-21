@@ -1,0 +1,2897 @@
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KiddoLogic - Fun Learning Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@300;500;700;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --nb-bg-9345: #fff9ed;
+            --nb-black-9345: #0e0e0e;
+            --nb-purple-9345: #b497ff;
+            --nb-green-9345: #22c55e;
+            --nb-pink-9345: #ff85c0;
+            --nb-yellow-9345: #ffde59;
+            --nb-blue-9345: #38b6ff;
+            --nb-orange-9345: #ff914d;
+            --nb-border-9345: 4px solid #0e0e0e;
+            --nb-shadow-9345: 8px 8px 0px #0e0e0e;
+            --nb-shadow-hover-9345: 4px 4px 0px #0e0e0e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--nb-bg-9345);
+            color: var(--nb-black-9345);
+        }
+
+        #component-container {
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            background-color: var(--nb-bg-9345);
+            container-type: inline-size;
+            container-name: app-container-9345;
+            border-left: var(--nb-border-9345);
+            border-right: var(--nb-border-9345);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nb-nav-9345 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: var(--nb-border-9345);
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-weight: 900;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            background: var(--nb-orange-9345);
+            padding: 0.5rem 1rem;
+            border: var(--nb-border-9345);
+            box-shadow: 4px 4px 0 var(--nb-black-9345);
+            text-decoration: none;
+            color: var(--nb-black-9345);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links-9345 {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link-9345 {
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--nb-black-9345);
+            padding: 0.5rem;
+            border: 2px solid transparent;
+        }
+
+        .nav-link-9345:hover {
+            background: var(--nb-yellow-9345);
+            border: 2px solid var(--nb-black-9345);
+        }
+
+        .user-profile-9345 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--nb-purple-9345);
+            padding: 0.5rem 1rem;
+            border: var(--nb-border-9345);
+            box-shadow: 4px 4px 0 var(--nb-black-9345);
+            cursor: pointer;
+        }
+
+        /* ===================== */
+        /* QUIZ SCREEN           */
+        /* ===================== */
+        .quiz-screen-9345 {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--nb-bg-9345);
+        }
+
+        /* Quiz Top Bar */
+        .quiz-topbar-9345 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: #fff;
+            border-bottom: var(--nb-border-9345);
+            flex-wrap: wrap;
+        }
+
+        .quiz-quit-btn-9345 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--nb-pink-9345);
+            color: var(--nb-black-9345);
+            border: var(--nb-border-9345);
+            padding: 0.6rem 1.1rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--nb-black-9345);
+            border-radius: 8px;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .quiz-quit-btn-9345:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--nb-black-9345);
+        }
+
+        .quiz-progress-block-9345 {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-width: 160px;
+        }
+
+        .quiz-progress-meta-9345 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-progress-label-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--nb-black-9345);
+        }
+
+        .quiz-progress-fraction-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: var(--nb-orange-9345);
+        }
+
+        .quiz-progress-track-9345 {
+            width: 100%;
+            height: 18px;
+            background: #eee;
+            border: 3px solid var(--nb-black-9345);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill-9345 {
+            height: 100%;
+            background: linear-gradient(90deg, var(--nb-green-9345) 0%, var(--nb-blue-9345) 100%);
+            border-radius: 8px;
+            transition: width 0.6s ease-in-out;
+            position: relative;
+        }
+
+        .quiz-progress-fill-9345::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 6px;
+            right: 6px;
+            height: 5px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 3px;
+        }
+
+        .quiz-score-chip-9345 {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--nb-yellow-9345);
+            border: 3px solid var(--nb-black-9345);
+            border-radius: 20px;
+            padding: 0.4rem 0.9rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            box-shadow: 3px 3px 0 var(--nb-black-9345);
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        /* Quiz Main Area */
+        .quiz-main-9345 {
+            flex: 1;
+            padding: 2rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        /* Subject tag + Question */
+        .quiz-subject-tag-9345 {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--nb-purple-9345);
+            border: 3px solid var(--nb-black-9345);
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0 var(--nb-black-9345);
+            margin-bottom: 0.25rem;
+        }
+
+        .quiz-question-card-9345 {
+            background: #fff;
+            border: var(--nb-border-9345);
+            border-radius: 20px;
+            box-shadow: var(--nb-shadow-9345);
+            padding: 2rem 2rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-question-card-9345::before {
+            content: '❓';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 5rem;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .quiz-question-number-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 0.1em;
+        }
+
+        .quiz-question-text-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 900;
+            line-height: 1.35;
+            color: var(--nb-black-9345);
+        }
+
+        /* Answer Cards Grid */
+        .quiz-answers-grid-9345 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .quiz-answer-card-9345 {
+            border: var(--nb-border-9345);
+            border-radius: 18px;
+            padding: 1.25rem 1.25rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 6px 6px 0 var(--nb-black-9345);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .quiz-answer-card-9345:hover:not(.disabled-9345) {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--nb-black-9345);
+        }
+
+        .quiz-answer-card-9345:active:not(.disabled-9345) {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0 var(--nb-black-9345);
+        }
+
+        .quiz-answer-card-9345.selected-9345 {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--nb-black-9345);
+        }
+
+        .quiz-answer-card-9345.correct-9345 {
+            border-color: var(--nb-green-9345);
+            box-shadow: 6px 6px 0 var(--nb-green-9345);
+            animation: correctBounce-9345 0.4s ease-out;
+        }
+
+        .quiz-answer-card-9345.wrong-9345 {
+            border-color: #ff4d4d;
+            box-shadow: 6px 6px 0 #ff4d4d;
+            animation: wrongShake-9345 0.4s ease-out;
+        }
+
+        .quiz-answer-card-9345.disabled-9345 {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+
+        .quiz-answer-card-9345.correct-answer-reveal-9345 {
+            border-color: var(--nb-green-9345);
+            box-shadow: 6px 6px 0 var(--nb-green-9345);
+            opacity: 1 !important;
+        }
+
+        @keyframes correctBounce-9345 {
+            0% { transform: translate(-3px, -3px) scale(1); }
+            40% { transform: translate(-5px, -5px) scale(1.04); }
+            100% { transform: translate(-3px, -3px) scale(1); }
+        }
+
+        @keyframes wrongShake-9345 {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .answer-letter-badge-9345 {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid var(--nb-black-9345);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .answer-text-9345 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.3;
+            flex: 1;
+        }
+
+        .answer-result-icon-9345 {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            display: none;
+        }
+
+        .quiz-answer-card-9345.correct-9345 .answer-result-icon-9345,
+        .quiz-answer-card-9345.wrong-9345 .answer-result-icon-9345,
+        .quiz-answer-card-9345.correct-answer-reveal-9345 .answer-result-icon-9345 {
+            display: block;
+        }
+
+        /* ===================== */
+        /* AI ASSISTANT BUBBLE   */
+        /* ===================== */
+        .ai-assistant-section-9345 {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .ai-assistant-wrapper-9345 {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+
+        .ai-character-9345 {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .ai-character-bubble-9345 {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 4px solid var(--nb-black-9345);
+            box-shadow: 4px 4px 0 var(--nb-black-9345);
+            background: linear-gradient(135deg, var(--nb-purple-9345), var(--nb-blue-9345));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            animation: aiFloat-9345 3s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .ai-character-bubble-9345::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid var(--nb-black-9345);
+        }
+
+        @keyframes aiFloat-9345 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .ai-character-name-9345 {
+            margin-top: 0.6rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: var(--nb-black-9345);
+            color: var(--nb-yellow-9345);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .ai-chat-bubble-9345 {
+            flex: 1;
+            background: #fff;
+            border: var(--nb-border-9345);
+            border-radius: 20px 20px 20px 4px;
+            box-shadow: var(--nb-shadow-9345);
+            padding: 1.25rem 1.5rem;
+            position: relative;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .ai-chat-bubble-9345.correct-state-9345 {
+            background: linear-gradient(135deg, #e8fff0, #d4fce4);
+            border-color: var(--nb-green-9345);
+            box-shadow: 8px 8px 0 var(--nb-green-9345);
+        }
+
+        .ai-chat-bubble-9345.wrong-state-9345 {
+            background: linear-gradient(135deg, #fff0f0, #ffd4d4);
+            border-color: #ff4d4d;
+            box-shadow: 8px 8px 0 #ff4d4d;
+        }
+
+        .ai-chat-bubble-9345.hint-state-9345 {
+            background: linear-gradient(135deg, #fff9ed, #fff0c8);
+            border-color: var(--nb-yellow-9345);
+            box-shadow: 8px 8px 0 var(--nb-orange-9345);
+        }
+
+        .ai-bubble-header-9345 {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .ai-bubble-status-dot-9345 {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--nb-green-9345);
+            border: 2px solid var(--nb-black-9345);
+            animation: pulseDot-9345 1.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulseDot-9345 {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.7; }
+        }
+
+        .ai-bubble-title-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 0.05em;
+        }
+
+        .ai-message-9345 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.5;
+            color: var(--nb-black-9345);
+            transition: opacity 0.3s ease;
+        }
+
+        .ai-message-9345 strong {
+            font-weight: 900;
+        }
+
+        .ai-hint-btn-9345 {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--nb-yellow-9345);
+            border: 3px solid var(--nb-black-9345);
+            border-radius: 20px;
+            padding: 0.4rem 0.9rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--nb-black-9345);
+            transition: all 0.2s;
+            align-self: flex-start;
+            color: var(--nb-black-9345);
+        }
+
+        .ai-hint-btn-9345:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--nb-black-9345);
+        }
+
+        /* Typing indicator */
+        .ai-typing-9345 {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ai-typing-dot-9345 {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--nb-purple-9345);
+            border: 2px solid var(--nb-black-9345);
+            animation: typingBounce-9345 1.2s ease-in-out infinite;
+        }
+
+        .ai-typing-dot-9345:nth-child(2) { animation-delay: 0.2s; }
+        .ai-typing-dot-9345:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce-9345 {
+            0%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-6px); }
+        }
+
+        /* Quiz Bottom Action Bar */
+        .quiz-bottom-bar-9345 {
+            padding: 1.25rem 1.5rem 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .quiz-next-btn-9345 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--nb-black-9345);
+            color: #fff;
+            border: var(--nb-border-9345);
+            border-radius: 16px;
+            padding: 1.1rem 2.5rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 8px 8px 0 var(--nb-orange-9345);
+            transition: all 0.25s;
+            letter-spacing: 0.05em;
+            opacity: 0.4;
+            pointer-events: none;
+            width: 100%;
+            max-width: 420px;
+            justify-content: center;
+        }
+
+        .quiz-next-btn-9345.active-9345 {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .quiz-next-btn-9345.active-9345:hover {
+            background: var(--nb-orange-9345);
+            color: var(--nb-black-9345);
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 var(--nb-black-9345);
+        }
+
+        /* XP Celebration Toast */
+        .xp-toast-9345 {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+            background: var(--nb-yellow-9345);
+            border: var(--nb-border-9345);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            box-shadow: var(--nb-shadow-9345);
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(200px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .xp-toast-9345.show-9345 {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Results screen */
+        .quiz-result-screen-9345 {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            min-height: 80vh;
+        }
+
+        .quiz-result-screen-9345.show-9345 {
+            display: flex;
+        }
+
+        .result-trophy-9345 {
+            font-size: 5rem;
+            animation: trophyBounce-9345 0.6s ease-out;
+        }
+
+        @keyframes trophyBounce-9345 {
+            0% { transform: scale(0) rotate(-15deg); }
+            60% { transform: scale(1.2) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .result-title-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .result-score-card-9345 {
+            background: #fff;
+            border: var(--nb-border-9345);
+            border-radius: 20px;
+            box-shadow: var(--nb-shadow-9345);
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .result-score-big-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--nb-orange-9345);
+            line-height: 1;
+        }
+
+        .result-score-label-9345 {
+            font-weight: 900;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .result-actions-9345 {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .result-btn-primary-9345 {
+            background: var(--nb-black-9345);
+            color: #fff;
+            border: var(--nb-border-9345);
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 6px 6px 0 var(--nb-orange-9345);
+            transition: all 0.2s;
+        }
+
+        .result-btn-primary-9345:hover {
+            background: var(--nb-orange-9345);
+            color: var(--nb-black-9345);
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--nb-black-9345);
+        }
+
+        .result-btn-secondary-9345 {
+            background: var(--nb-yellow-9345);
+            color: var(--nb-black-9345);
+            border: var(--nb-border-9345);
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 6px 6px 0 var(--nb-black-9345);
+            transition: all 0.2s;
+        }
+
+        .result-btn-secondary-9345:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--nb-black-9345);
+        }
+
+        /* GAMIFIED DASHBOARD */
+        .dashboard-hero-9345 {
+            background: linear-gradient(135deg, #b497ff 0%, #ff85c0 50%, #ffde59 100%);
+            border-bottom: var(--nb-border-9345);
+            padding: 2.5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-hero-9345::before {
+            content: '⭐ 🌟 ✨ 🚀 🎮 🎯 🏆';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            font-size: 1.5rem;
+            opacity: 0.15;
+            letter-spacing: 2rem;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .dashboard-hero-inner-9345 {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-block-9345 {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .avatar-wrapper-9345 {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar-ring-9345 {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 5px solid var(--nb-black-9345);
+            box-shadow: 6px 6px 0 var(--nb-black-9345);
+            background: var(--nb-yellow-9345);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            overflow: hidden;
+        }
+
+        .avatar-level-badge-9345 {
+            position: absolute;
+            bottom: -8px;
+            right: -8px;
+            background: var(--nb-orange-9345);
+            border: 3px solid var(--nb-black-9345);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            box-shadow: 3px 3px 0 var(--nb-black-9345);
+        }
+
+        .profile-info-9345 {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .profile-greeting-9345 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            opacity: 0.8;
+        }
+
+        .profile-name-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--nb-black-9345);
+        }
+
+        .profile-level-info-9345 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .level-tag-9345 {
+            background: var(--nb-black-9345);
+            color: var(--nb-yellow-9345);
+            padding: 0.35rem 0.85rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .xp-pill-9345 {
+            background: #fff;
+            border: 3px solid var(--nb-black-9345);
+            padding: 0.3rem 0.75rem;
+            font-weight: 900;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            box-shadow: 3px 3px 0 var(--nb-black-9345);
+        }
+
+        .xp-bar-section-9345 {
+            background: #fff;
+            border: var(--nb-border-9345);
+            box-shadow: var(--nb-shadow-9345);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .xp-bar-label-9345 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .xp-bar-title-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .xp-bar-numbers-9345 {
+            font-weight: 900;
+            font-size: 0.8rem;
+            color: var(--nb-orange-9345);
+        }
+
+        .xp-bar-track-9345 {
+            width: 100%;
+            height: 22px;
+            background: #eee;
+            border: 3px solid var(--nb-black-9345);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .xp-bar-fill-9345 {
+            height: 100%;
+            background: linear-gradient(90deg, var(--nb-orange-9345) 0%, var(--nb-pink-9345) 100%);
+            border-radius: 10px;
+            width: 72%;
+            transition: width 1s ease-in-out;
+            position: relative;
+        }
+
+        .xp-bar-fill-9345::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 8px;
+            right: 8px;
+            height: 6px;
+            background: rgba(255,255,255,0.35);
+            border-radius: 3px;
+        }
+
+        .badges-section-9345 {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .badges-header-9345 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badges-title-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--nb-black-9345);
+        }
+
+        .badges-count-9345 {
+            background: var(--nb-black-9345);
+            color: #fff;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 900;
+        }
+
+        .badges-scroll-9345 {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .badges-scroll-9345::-webkit-scrollbar { display: none; }
+
+        .badge-item-9345 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .badge-item-9345:hover { transform: translateY(-4px) scale(1.05); }
+
+        .badge-icon-9345 {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid var(--nb-black-9345);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            box-shadow: 4px 4px 0 var(--nb-black-9345);
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .badge-icon-9345.locked-9345 {
+            background: #ddd;
+            filter: grayscale(1);
+            opacity: 0.6;
+        }
+
+        .badge-icon-9345.locked-9345::after {
+            content: '🔒';
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            font-size: 0.9rem;
+        }
+
+        .badge-name-9345 {
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-align: center;
+            max-width: 64px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .rewards-strip-9345 {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .reward-chip-9345 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fff;
+            border: 3px solid var(--nb-black-9345);
+            border-radius: 30px;
+            padding: 0.45rem 1rem;
+            font-weight: 900;
+            font-size: 0.8rem;
+            box-shadow: 3px 3px 0 var(--nb-black-9345);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .reward-chip-9345:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--nb-black-9345);
+        }
+
+        .learning-path-section-9345 {
+            padding: 2.5rem 1.5rem;
+            border-bottom: var(--nb-border-9345);
+            background: var(--nb-bg-9345);
+        }
+
+        .section-header-9345 {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.75rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .section-title-main-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .ai-badge-9345 {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--nb-purple-9345);
+            border: 3px solid var(--nb-black-9345);
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0 var(--nb-black-9345);
+            margin-top: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .view-all-link-9345 {
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--nb-black-9345);
+            text-decoration: none;
+            background: var(--nb-yellow-9345);
+            border: 3px solid var(--nb-black-9345);
+            padding: 0.5rem 1rem;
+            box-shadow: 4px 4px 0 var(--nb-black-9345);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .view-all-link-9345:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--nb-black-9345);
+        }
+
+        .lessons-scroll-container-9345 { position: relative; }
+
+        .lessons-scroll-9345 {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            padding: 0.5rem 0.25rem 1.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--nb-black-9345) #eee;
+            scroll-behavior: smooth;
+        }
+
+        .lessons-scroll-9345::-webkit-scrollbar { height: 6px; }
+        .lessons-scroll-9345::-webkit-scrollbar-track { background: #eee; border-radius: 3px; }
+        .lessons-scroll-9345::-webkit-scrollbar-thumb { background: var(--nb-black-9345); border-radius: 3px; }
+
+        .lesson-card-9345 {
+            flex-shrink: 0;
+            width: 220px;
+            background: #fff;
+            border: var(--nb-border-9345);
+            border-radius: 20px;
+            box-shadow: var(--nb-shadow-9345);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lesson-card-9345:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 var(--nb-black-9345);
+        }
+
+        .lesson-card-thumb-9345 {
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--nb-black-9345);
+        }
+
+        .lesson-type-pill-9345 {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #fff;
+            border: 2px solid var(--nb-black-9345);
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .lesson-ai-chip-9345 {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--nb-purple-9345);
+            border: 2px solid var(--nb-black-9345);
+            border-radius: 20px;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.6rem;
+            font-weight: 900;
+        }
+
+        .lesson-card-body-9345 {
+            padding: 1rem 1.1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            flex-grow: 1;
+        }
+
+        .lesson-subject-tag-9345 { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; opacity: 0.7; }
+        .lesson-title-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 0.8rem; font-weight: 900; line-height: 1.3; }
+        .lesson-meta-9345 { display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; font-weight: 700; color: #666; }
+        .lesson-meta-9345 i { font-size: 0.65rem; }
+
+        .lesson-progress-wrap-9345 { display: flex; flex-direction: column; gap: 0.3rem; margin-top: auto; }
+        .lesson-progress-label-9345 { display: flex; justify-content: space-between; font-size: 0.65rem; font-weight: 900; }
+        .lesson-progress-track-9345 { width: 100%; height: 10px; background: #eee; border: 2px solid var(--nb-black-9345); border-radius: 6px; overflow: hidden; }
+        .lesson-progress-fill-9345 { height: 100%; border-radius: 4px; transition: width 0.8s ease-in-out; }
+
+        .lesson-start-btn-9345 {
+            margin-top: 0.75rem;
+            width: 100%;
+            padding: 0.6rem;
+            background: var(--nb-black-9345);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 900;
+        }
+
+        .lesson-start-btn-9345:hover {
+            background: var(--nb-orange-9345);
+            color: var(--nb-black-9345);
+        }
+
+        .scroll-arrow-9345 {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-60%);
+            width: 44px;
+            height: 44px;
+            background: #fff;
+            border: var(--nb-border-9345);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--nb-black-9345);
+            z-index: 5;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .scroll-arrow-9345:hover {
+            background: var(--nb-yellow-9345);
+            transform: translateY(-60%) scale(1.1);
+        }
+
+        .scroll-arrow-left-9345 { left: -16px; }
+        .scroll-arrow-right-9345 { right: -16px; }
+
+        .mini-leaderboard-section-9345 {
+            padding: 2.5rem 1.5rem;
+            background: var(--nb-black-9345);
+            border-bottom: var(--nb-border-9345);
+        }
+
+        .mini-lb-header-9345 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .mini-lb-title-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 1.4rem; font-weight: 900; text-transform: uppercase; color: var(--nb-yellow-9345); }
+        .mini-lb-subtitle-9345 { font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.6); margin-top: 0.25rem; }
+
+        .view-all-btn-9345 {
+            background: var(--nb-yellow-9345);
+            color: var(--nb-black-9345);
+            border: 3px solid var(--nb-yellow-9345);
+            padding: 0.75rem 1.5rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(255,255,255,0.3);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .view-all-btn-9345:hover {
+            background: #fff;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(255,255,255,0.3);
+        }
+
+        .mini-lb-list-9345 { display: flex; flex-direction: column; gap: 0.75rem; }
+
+        .mini-lb-item-9345 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.06);
+            border: 3px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mini-lb-item-9345.is-you-9345 {
+            background: rgba(255,222,89,0.15);
+            border-color: var(--nb-yellow-9345);
+            box-shadow: 0 0 0 2px rgba(255,222,89,0.3);
+        }
+
+        .mini-lb-item-9345:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(4px);
+        }
+
+        .lb-rank-num-9345 {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 3px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .lb-rank-num-9345.rank-1-9345 { background: linear-gradient(135deg, #FFD700, #FFA500); border-color: #FFD700; color: var(--nb-black-9345); box-shadow: 0 0 12px rgba(255,215,0,0.5); }
+        .lb-rank-num-9345.rank-2-9345 { background: linear-gradient(135deg, #C0C0C0, #A9A9A9); border-color: #C0C0C0; color: var(--nb-black-9345); }
+        .lb-rank-num-9345.rank-3-9345 { background: linear-gradient(135deg, #CD7F32, #A0522D); border-color: #CD7F32; color: #fff; }
+        .lb-rank-num-9345.rank-you-9345 { background: var(--nb-yellow-9345); border-color: var(--nb-yellow-9345); color: var(--nb-black-9345); }
+
+        .lb-avatar-9345 { width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.4); font-size: 1.5rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+        .is-you-9345 .lb-avatar-9345 { border-color: var(--nb-yellow-9345); box-shadow: 0 0 0 3px rgba(255,222,89,0.4); }
+        .lb-info-9345 { flex-grow: 1; display: flex; flex-direction: column; gap: 0.3rem; }
+        .lb-name-9345 { font-weight: 900; font-size: 0.95rem; color: #fff; }
+        .is-you-9345 .lb-name-9345 { color: var(--nb-yellow-9345); }
+        .lb-level-tag-9345 { font-size: 0.65rem; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+        .lb-score-block-9345 { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; flex-shrink: 0; }
+        .lb-pts-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 1rem; font-weight: 900; color: var(--nb-orange-9345); }
+        .is-you-9345 .lb-pts-9345 { color: var(--nb-yellow-9345); }
+        .lb-pts-label-9345 { font-size: 0.6rem; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+        .lb-crown-9345 { font-size: 1.2rem; position: absolute; top: -2px; right: 12px; }
+
+        .lb-gap-row-9345 { display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 0.4rem 0; }
+        .lb-gap-line-9345 { flex: 1; height: 2px; background: rgba(255,255,255,0.15); border-radius: 1px; }
+        .lb-gap-text-9345 { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; color: rgba(255,255,255,0.3); white-space: nowrap; }
+
+        .bottom-cta-section-9345 {
+            padding: 2.5rem 1.5rem;
+            background: var(--nb-bg-9345);
+            border-bottom: var(--nb-border-9345);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bottom-cta-text-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 1.1rem; font-weight: 900; text-transform: uppercase; }
+        .bottom-cta-sub-9345 { font-size: 0.9rem; font-weight: 600; color: #555; }
+
+        .view-all-lessons-btn-9345 {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--nb-black-9345);
+            color: #fff;
+            border: var(--nb-border-9345);
+            padding: 1.1rem 2.5rem;
+            font-family: 'Lexend Mega', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 8px 8px 0 var(--nb-orange-9345);
+            border-radius: 12px;
+            transition: all 0.25s;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .view-all-lessons-btn-9345:hover {
+            background: var(--nb-orange-9345);
+            color: var(--nb-black-9345);
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 var(--nb-black-9345);
+        }
+
+        .hero-9345 {
+            padding: 3rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            border-bottom: var(--nb-border-9345);
+            background: var(--nb-yellow-9345);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content-9345 { z-index: 2; }
+
+        .badge-9345 {
+            display: inline-block;
+            background: var(--nb-pink-9345);
+            padding: 0.4rem 0.8rem;
+            border: var(--nb-border-9345);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            transform: rotate(-2deg);
+        }
+
+        .hero-title-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 2.5rem; line-height: 1; margin-bottom: 1.5rem; text-transform: uppercase; }
+        .hero-title-9345 span { background: #fff; padding: 0 0.4rem; box-shadow: 4px 4px 0 var(--nb-black-9345); }
+        .hero-desc-9345 { font-size: 1.25rem; line-height: 1.4; margin-bottom: 2rem; max-width: 500px; font-weight: 500; }
+
+        .hero-image-9345 { display: flex; justify-content: center; align-items: center; position: relative; }
+
+        .character-frame-9345 {
+            width: 100%;
+            max-width: 320px;
+            background: var(--nb-blue-9345);
+            border: var(--nb-border-9345);
+            box-shadow: 12px 12px 0 var(--nb-black-9345);
+            padding: 1rem;
+            transform: rotate(2deg);
+        }
+
+        .subjects-section-9345 { padding: 4rem 1.5rem; border-bottom: var(--nb-border-9345); }
+
+        .section-title-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 2rem; margin-bottom: 3rem; text-align: center; text-transform: uppercase; }
+
+        .subject-grid-9345 { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+
+        .subject-card-9345 {
+            background: #fff;
+            border: var(--nb-border-9345);
+            box-shadow: var(--nb-shadow-9345);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .subject-card-9345:hover { transform: translate(-4px, -4px); box-shadow: 12px 12px 0 var(--nb-black-9345); }
+
+        .subject-icon-9345 { width: 80px; height: 80px; border: var(--nb-border-9345); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1.5rem; }
+        .subject-name-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 1.25rem; margin-bottom: 0.75rem; }
+
+        .stats-strip-9345 { display: grid; grid-template-columns: 1fr; background: var(--nb-black-9345); gap: 4px; border-bottom: var(--nb-border-9345); }
+        .stat-box-9345 { background: #fff; padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .stat-value-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 2.5rem; color: var(--nb-orange-9345); }
+        .stat-label-9345 { font-weight: 900; text-transform: uppercase; font-size: 0.875rem; }
+
+        .quest-area-9345 {
+            padding: 4rem 1.5rem;
+            background: var(--nb-purple-9345);
+            border-bottom: var(--nb-border-9345);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .quest-card-9345 { background: #fff; border: var(--nb-border-9345); box-shadow: var(--nb-shadow-9345); padding: 2.5rem; }
+        .quest-header-9345 { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+        .quest-tag-9345 { background: var(--nb-green-9345); padding: 0.25rem 0.75rem; border: 2px solid var(--nb-black-9345); font-weight: 900; font-size: 0.75rem; }
+
+        .progress-bar-container-9345 { width: 100%; height: 30px; background: #eee; border: var(--nb-border-9345); margin: 1.5rem 0; position: relative; overflow: hidden; }
+        .progress-fill-9345 { height: 100%; background: var(--nb-orange-9345); width: 65%; transition: width 0.5s ease-in-out; }
+
+        .cta-btn-9345 {
+            display: block;
+            width: 100%;
+            background: var(--nb-black-9345);
+            color: #fff;
+            text-align: center;
+            padding: 1.25rem;
+            font-family: 'Lexend Mega', sans-serif;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .cta-btn-9345:hover { background: var(--nb-pink-9345); color: var(--nb-black-9345); transform: translate(-4px, -4px); box-shadow: 4px 4px 0 var(--nb-black-9345); }
+
+        .leaderboard-9345 { padding: 4rem 1.5rem; border-bottom: var(--nb-border-9345); }
+
+        .leaderboard-list-9345 { max-width: 600px; margin: 0 auto; border: var(--nb-border-9345); background: #fff; box-shadow: var(--nb-shadow-9345); }
+
+        .leader-item-9345 { display: flex; align-items: center; padding: 1.25rem; border-bottom: 2px solid var(--nb-black-9345); gap: 1rem; }
+        .leader-item-9345:last-child { border-bottom: none; }
+        .rank-9345 { width: 40px; height: 40px; background: var(--nb-yellow-9345); border: 2px solid var(--nb-black-9345); display: flex; align-items: center; justify-content: center; font-weight: 900; }
+        .leader-name-9345 { flex-grow: 1; font-weight: 700; }
+        .leader-pts-9345 { font-weight: 900; color: var(--nb-blue-9345); }
+
+        .footer-9345 { padding: 4rem 1.5rem; background: #fff; }
+        .footer-grid-9345 { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+        .footer-bottom-9345 { margin-top: 4rem; padding-top: 2rem; border-top: var(--nb-border-9345); text-align: center; font-weight: 900; font-size: 0.75rem; text-transform: uppercase; }
+
+        /* AUTH MODAL */
+        .auth-overlay-9345 {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(14,14,14,0.75);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .auth-overlay-9345.active-9345 { display: flex; }
+
+        .auth-modal-9345 {
+            background: var(--nb-bg-9345);
+            border: var(--nb-border-9345);
+            box-shadow: 16px 16px 0 var(--nb-black-9345);
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn-9345 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn-9345 {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .auth-modal-header-9345 { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; border-bottom: var(--nb-border-9345); background: #fff; }
+        .auth-modal-logo-9345 { font-family: 'Lexend Mega', sans-serif; font-weight: 900; font-size: 1rem; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; color: var(--nb-black-9345); }
+
+        .auth-close-btn-9345 { width: 40px; height: 40px; border: var(--nb-border-9345); background: var(--nb-pink-9345); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 900; transition: all 0.2s; box-shadow: 3px 3px 0 var(--nb-black-9345); }
+        .auth-close-btn-9345:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--nb-black-9345); }
+
+        .auth-modal-body-9345 { padding: 2rem; }
+
+        .auth-toggle-wrap-9345 { display: flex; background: #fff; border: var(--nb-border-9345); margin-bottom: 2rem; overflow: hidden; }
+
+        .auth-toggle-btn-9345 { flex: 1; padding: 0.875rem; font-family: 'Lexend Mega', sans-serif; font-size: 0.75rem; text-transform: uppercase; background: transparent; border: none; cursor: pointer; color: var(--nb-black-9345); transition: all 0.2s; font-weight: 900; letter-spacing: 0.05em; }
+        .auth-toggle-btn-9345.active-9345 { background: var(--nb-black-9345); color: #fff; }
+
+        .role-section-title-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 0.875rem; text-transform: uppercase; margin-bottom: 1rem; color: #555; letter-spacing: 0.05em; }
+        .role-cards-grid-9345 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+
+        .role-card-9345 { border: var(--nb-border-9345); background: #fff; padding: 1.5rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; transition: all 0.2s; box-shadow: 5px 5px 0 var(--nb-black-9345); position: relative; gap: 0.75rem; }
+        .role-card-9345:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--nb-black-9345); }
+        .role-card-9345.selected-9345 { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--nb-black-9345); }
+        .role-card-9345.selected-9345.student-role-9345 { background: var(--nb-yellow-9345); }
+        .role-card-9345.selected-9345.parent-role-9345 { background: var(--nb-blue-9345); }
+
+        .role-check-9345 { position: absolute; top: -10px; right: -10px; width: 28px; height: 28px; background: var(--nb-green-9345); border: 3px solid var(--nb-black-9345); border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; color: #fff; }
+        .role-card-9345.selected-9345 .role-check-9345 { display: flex; }
+
+        .role-illustration-9345 { width: 80px; height: 80px; border: 3px solid var(--nb-black-9345); border-radius: 50%; object-fit: cover; }
+        .role-label-9345 { font-family: 'Lexend Mega', sans-serif; font-size: 0.75rem; text-transform: uppercase; font-weight: 900; }
+        .role-sub-9345 { font-size: 0.7rem; font-weight: 600; color: #555; }
+
+        .auth-divider-9345 { display: flex; align-items: center; gap: 1rem; margin: 1.75rem 0; }
+        .auth-divider-9345::before, .auth-divider-9345::after { content: ''; flex: 1; height: 3px; background: var(--nb-black-9345); }
+        .auth-divider-label-9345 { font-weight: 900; font-size: 0.75rem; text-transform: uppercase; white-space: nowrap; }
+
+        .auth-form-group-9345 { margin-bottom: 1.25rem; }
+        .auth-label-9345 { display: block; font-weight: 900; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .auth-input-9345 { width: 100%; padding: 0.875rem 1rem; border: var(--nb-border-9345); background: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; color: var(--nb-black-9345); outline: none; transition: all 0.2s; box-shadow: 4px 4px 0 var(--nb-black-9345); }
+        .auth-input-9345:focus { box-shadow: 6px 6px 0 var(--nb-black-9345); transform: translate(-2px, -2px); }
+        .auth-input-9345::placeholder { color: #aaa; font-weight: 500; }
+        .auth-input-wrap-9345 { position: relative; }
+        .auth-input-icon-9345 { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888; font-size: 1rem; }
+
+        .auth-forgot-9345 { text-align: right; margin-top: -0.5rem; margin-bottom: 1.5rem; }
+        .auth-forgot-9345 a { font-weight: 700; font-size: 0.8rem; color: var(--nb-black-9345); text-decoration: underline; }
+
+        .auth-submit-btn-9345 { width: 100%; padding: 1.25rem; background: var(--nb-black-9345); color: #fff; border: var(--nb-border-9345); font-family: 'Lexend Mega', sans-serif; font-size: 0.875rem; text-transform: uppercase; cursor: pointer; transition: all 0.2s; box-shadow: 6px 6px 0 var(--nb-orange-9345); }
+        .auth-submit-btn-9345:hover { background: var(--nb-orange-9345); color: var(--nb-black-9345); transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--nb-black-9345); }
+
+        .social-login-grid-9345 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+        .social-btn-9345 { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.875rem 1rem; border: var(--nb-border-9345); background: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.875rem; cursor: pointer; transition: all 0.2s; box-shadow: 4px 4px 0 var(--nb-black-9345); }
+        .social-btn-9345:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--nb-black-9345); }
+        .social-btn-apple-9345 { background: var(--nb-black-9345); color: #fff; }
+
+        .auth-switch-9345 { text-align: center; margin-top: 1.5rem; font-size: 0.875rem; font-weight: 600; color: #555; }
+        .auth-switch-9345 a { color: var(--nb-black-9345); font-weight: 900; text-decoration: underline; cursor: pointer; }
+
+        .signup-only-9345 { display: none; }
+        .signup-only-9345.visible-9345 { display: block; }
+
+        .nav-login-btn-9345 { background: var(--nb-green-9345); border: var(--nb-border-9345); padding: 0.5rem 1.25rem; font-family: 'Lexend Mega', sans-serif; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 var(--nb-black-9345); transition: all 0.2s; color: var(--nb-black-9345); }
+        .nav-login-btn-9345:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--nb-black-9345); }
+
+        /* Confetti particle */
+        .confetti-particle-9345 {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 9998;
+            animation: confettiFall-9345 1.2s ease-in forwards;
+        }
+
+        @keyframes confettiFall-9345 {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @container app-container-9345 (min-width: 600px) {
+            .dashboard-hero-inner-9345 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+            .profile-block-9345 { flex-direction: column; align-items: flex-start; }
+            .xp-bar-section-9345, .badges-section-9345, .rewards-strip-9345 { grid-column: 1 / -1; }
+            .quiz-answers-grid-9345 { grid-template-columns: 1fr 1fr; }
+        }
+
+        @container app-container-9345 (min-width: 700px) {
+            .hero-9345 { grid-template-columns: 1.2fr 0.8fr; padding: 5rem 3rem; }
+            .hero-title-9345 { font-size: 3.5rem; }
+            .subject-grid-9345 { grid-template-columns: repeat(2, 1fr); }
+            .stats-strip-9345 { grid-template-columns: repeat(4, 1fr); }
+            .nav-links-9345 { display: flex; }
+            .quest-area-9345 { grid-template-columns: 1.5fr 1fr; padding: 5rem 3rem; }
+            .footer-grid-9345 { grid-template-columns: 1fr 1fr; }
+            .dashboard-hero-9345 { padding: 3rem 3rem; }
+            .learning-path-section-9345 { padding: 3rem; }
+            .mini-leaderboard-section-9345 { padding: 3rem; }
+            .mini-lb-list-9345 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+            .lb-gap-row-9345 { grid-column: 1 / -1; }
+            .quiz-question-text-9345 { font-size: 1.6rem; }
+            .quiz-main-9345 { padding: 2.5rem 2.5rem 1.5rem; }
+            .quiz-topbar-9345 { padding: 1.5rem 2.5rem; }
+            .ai-assistant-section-9345 { padding: 0 2.5rem 2rem; }
+            .quiz-bottom-bar-9345 { padding: 1.5rem 2.5rem 2.5rem; }
+        }
+
+        @container app-container-9345 (min-width: 900px) {
+            .subject-grid-9345 { grid-template-columns: repeat(4, 1fr); }
+            .lesson-card-9345 { width: 240px; }
+            .quiz-answers-grid-9345 { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+            .answer-text-9345 { font-size: 1.1rem; }
+        }
+
+        /* Utilities */
+        .bg-pink-9345 { background-color: var(--nb-pink-9345); }
+        .bg-blue-9345 { background-color: var(--nb-blue-9345); }
+        .bg-green-9345 { background-color: var(--nb-green-9345); }
+        .bg-purple-9345 { background-color: var(--nb-purple-9345); }
+        .bg-orange-9345 { background-color: var(--nb-orange-9345); }
+        .bg-yellow-9345 { background-color: var(--nb-yellow-9345); }
+
+        @keyframes floatStar-9345 {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-12px) rotate(15deg); opacity: 0.8; }
+        }
+
+        .float-star-9345 { display: inline-block; animation: floatStar-9345 2s ease-in-out infinite; }
+        .float-star-9345:nth-child(2) { animation-delay: 0.3s; }
+        .float-star-9345:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes pulseBorder-9345 {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(255,222,89,0.3); }
+            50% { box-shadow: 0 0 0 6px rgba(255,222,89,0.15); }
+        }
+
+        .is-you-9345 { animation: pulseBorder-9345 2s ease-in-out infinite; }
+    </style>
+
+
+
+<!-- XP Toast Notification -->
+<div class="xp-toast-9345" id="xp-toast-9345" role="alert" aria-live="polite">
+    <span id="xp-toast-icon-9345">⭐</span>
+    <span id="xp-toast-msg-9345">+20 XP Earned!</span>
+</div>
+
+<!-- Auth Modal Overlay -->
+<div class="auth-overlay-9345" id="auth-overlay-9345" role="dialog" aria-modal="true" aria-label="Login or Sign Up">
+    <div class="auth-modal-9345" id="auth-modal-9345">
+        <div class="auth-modal-header-9345">
+            <div class="auth-modal-logo-9345">
+                <i class="fas fa-rocket" style="color: var(--nb-orange-9345);"></i>
+                KIDDO-LOGIC
+            </div>
+            <button class="auth-close-btn-9345" id="auth-close-9345" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="auth-modal-body-9345">
+            <div class="auth-toggle-wrap-9345">
+                <button class="auth-toggle-btn-9345 active-9345" id="login-tab-9345" data-mode="login">Log In</button>
+                <button class="auth-toggle-btn-9345" id="signup-tab-9345" data-mode="signup">Sign Up</button>
+            </div>
+            <p class="role-section-title-9345">I am a...</p>
+            <div class="role-cards-grid-9345">
+                <div class="role-card-9345 student-role-9345 selected-9345" id="role-student-9345" role="button" tabindex="0" aria-pressed="true">
+                    <div class="role-check-9345"><i class="fas fa-check"></i></div>
+                    <img src="https://placehold.co/100x100/FFDE59/0e0e0e?text=🎒" alt="Student illustration" id="role-img-student-9345" class="role-illustration-9345">
+                    <div>
+                        <div class="role-label-9345">Student</div>
+                        <div class="role-sub-9345">Ready to learn &amp; level up!</div>
+                    </div>
+                </div>
+                <div class="role-card-9345 parent-role-9345" id="role-parent-9345" role="button" tabindex="0" aria-pressed="false">
+                    <div class="role-check-9345"><i class="fas fa-check"></i></div>
+                    <img src="https://placehold.co/100x100/38B6FF/0e0e0e?text=👨‍👩‍👧" alt="Parent illustration" id="role-img-parent-9345" class="role-illustration-9345">
+                    <div>
+                        <div class="role-label-9345">Parent</div>
+                        <div class="role-sub-9345">Manage &amp; track progress</div>
+                    </div>
+                </div>
+            </div>
+            <div class="signup-only-9345" id="signup-fields-9345">
+                <div class="auth-form-group-9345">
+                    <label class="auth-label-9345" for="auth-name-9345">Full Name</label>
+                    <div class="auth-input-wrap-9345">
+                        <input class="auth-input-9345" type="text" id="auth-name-9345" placeholder="Your full name" autocomplete="name">
+                    </div>
+                </div>
+            </div>
+            <div class="auth-form-group-9345">
+                <label class="auth-label-9345" for="auth-email-9345">Email or Username</label>
+                <div class="auth-input-wrap-9345">
+                    <input class="auth-input-9345" type="email" id="auth-email-9345" placeholder="hello@kiddologic.com" autocomplete="email">
+                    <span class="auth-input-icon-9345"><i class="fas fa-envelope"></i></span>
+                </div>
+            </div>
+            <div class="auth-form-group-9345">
+                <label class="auth-label-9345" for="auth-password-9345">Password</label>
+                <div class="auth-input-wrap-9345">
+                    <input class="auth-input-9345" type="password" id="auth-password-9345" placeholder="••••••••" autocomplete="current-password">
+                    <span class="auth-input-icon-9345" id="toggle-pw-9345" aria-label="Toggle password visibility"><i class="fas fa-eye" id="pw-eye-icon-9345"></i></span>
+                </div>
+            </div>
+            <div class="auth-forgot-9345" id="forgot-wrap-9345" style="display: block;">
+                <a href="#">Forgot password?</a>
+            </div>
+            <div class="signup-only-9345" id="confirm-pw-wrap-9345">
+                <div class="auth-form-group-9345">
+                    <label class="auth-label-9345" for="auth-confirm-9345">Confirm Password</label>
+                    <div class="auth-input-wrap-9345">
+                        <input class="auth-input-9345" type="password" id="auth-confirm-9345" placeholder="••••••••" autocomplete="new-password">
+                        <span class="auth-input-icon-9345"><i class="fas fa-lock"></i></span>
+                    </div>
+                </div>
+            </div>
+            <button class="auth-submit-btn-9345" id="auth-submit-9345"><i class="fas fa-sign-in-alt" style="margin-right:0.5rem;"></i><span id="auth-submit-label-9345">Log In to Learn!</span></button>
+            <div class="auth-divider-9345">
+                <span class="auth-divider-label-9345">Or continue with</span>
+            </div>
+            <div class="social-login-grid-9345">
+                <button class="social-btn-9345 social-btn-google-9345" aria-label="Continue with Google">
+                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg>
+                    Google
+                </button>
+                <button class="social-btn-9345 social-btn-apple-9345" aria-label="Continue with Apple">
+                    <i class="fab fa-apple" style="font-size: 1.1rem;"></i>
+                    Apple
+                </button>
+            </div>
+            <p class="auth-switch-9345" id="auth-switch-text-9345">Don't have an account? <a id="auth-switch-link-9345">Sign up free!</a></p>
+        </div>
+    </div>
+</div>
+
+<div id="component-container">
+
+    <!-- Navigation -->
+    <nav class="nb-nav-9345">
+        <a href="#" class="logo-9345">
+            <i class="fas fa-rocket"></i> KIDDO-LOGIC
+        </a>
+        <div class="nav-links-9345">
+            <a href="#" class="nav-link-9345">Worlds</a>
+            <a href="#" class="nav-link-9345">Challenges</a>
+            <a href="#" class="nav-link-9345">Library</a>
+            <a href="#" class="nav-link-9345">Parents</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button class="nav-login-btn-9345" id="nav-login-trigger-9345" aria-label="Open login screen">
+                <i class="fas fa-rocket" style="margin-right: 0.4rem;"></i>Login
+            </button>
+            <div class="user-profile-9345" id="user-profile-btn-9345">
+                <span style="font-weight: 900;">LEVEL 12</span>
+                <img src="https://placehold.co/40x40/FFDE59/000000?text=😎" alt="Avatar" id="user-avatar-9345" style="width:32px; height:32px; border:2px solid black; border-radius:50%;">
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- QUIZ SCREEN                                  -->
+    <!-- ============================================ -->
+    <section class="quiz-screen-9345" id="quiz-screen-9345" aria-label="Interactive Quiz">
+
+        <!-- Quiz Top Bar: Progress + Quit -->
+        <div class="quiz-topbar-9345">
+            <button class="quiz-quit-btn-9345" id="quiz-quit-btn-9345" aria-label="Quit quiz">
+                <i class="fas fa-times-circle"></i> Quit
+            </button>
+
+            <div class="quiz-progress-block-9345">
+                <div class="quiz-progress-meta-9345">
+                    <span class="quiz-progress-label-9345">🚀 Science Quiz</span>
+                    <span class="quiz-progress-fraction-9345" id="quiz-fraction-9345">Question 3 of 10</span>
+                </div>
+                <div class="quiz-progress-track-9345" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress">
+                    <div class="quiz-progress-fill-9345" id="quiz-progress-fill-9345" style="width: 20%;"></div>
+                </div>
+            </div>
+
+            <div class="quiz-score-chip-9345" id="quiz-score-chip-9345" aria-label="Current score">
+                ⭐ <span id="quiz-score-display-9345">60</span> pts
+            </div>
+        </div>
+
+        <!-- Main Quiz Content -->
+        <div class="quiz-main-9345">
+
+            <!-- Subject + Question Card -->
+            <div>
+                <div class="quiz-subject-tag-9345"><i class="fas fa-flask"></i> 🌐 Geography — Oceans</div>
+            </div>
+
+            <div class="quiz-question-card-9345" id="quiz-question-card-9345">
+                <div class="quiz-question-number-9345" id="quiz-q-number-9345">Question 3 of 10</div>
+                <div class="quiz-question-text-9345" id="quiz-question-text-9345" style="opacity: 1; transition: opacity 0.3s;">What is the largest ocean on Earth?</div>
+            </div>
+
+            <!-- Answer Cards Grid -->
+            <div class="quiz-answers-grid-9345" id="quiz-answers-grid-9345" role="list">
+
+                <div class="quiz-answer-card-9345" id="ans-a-9345" data-answer="a" role="listitem" tabindex="0" aria-label="Answer A: Jupiter" style="background: linear-gradient(135deg, #fff, #fff0f9); border-color: var(--nb-black-9345);">
+                    <div class="answer-letter-badge-9345" style="background: var(--nb-pink-9345);">A</div>
+                    <div class="answer-text-9345">Atlantic Ocean</div>
+                    <div class="answer-result-icon-9345" id="icon-a-9345" style="display: none;"></div>
+                </div>
+
+                <div class="quiz-answer-card-9345" id="ans-b-9345" data-answer="b" role="listitem" tabindex="0" aria-label="Answer B: Mars" style="background: linear-gradient(135deg, #fff, #fff9e6); border-color: var(--nb-black-9345);">
+                    <div class="answer-letter-badge-9345" style="background: var(--nb-yellow-9345);">B</div>
+                    <div class="answer-text-9345">Indian Ocean</div>
+                    <div class="answer-result-icon-9345" id="icon-b-9345" style="display: none;"></div>
+                </div>
+
+                <div class="quiz-answer-card-9345" id="ans-c-9345" data-answer="c" role="listitem" tabindex="0" aria-label="Answer C: Venus" style="background: linear-gradient(135deg, #fff, #f0f9ff); border-color: var(--nb-black-9345);">
+                    <div class="answer-letter-badge-9345" style="background: var(--nb-blue-9345);">C</div>
+                    <div class="answer-text-9345">Pacific Ocean</div>
+                    <div class="answer-result-icon-9345" id="icon-c-9345" style="display: none;"></div>
+                </div>
+
+                <div class="quiz-answer-card-9345" id="ans-d-9345" data-answer="d" role="listitem" tabindex="0" aria-label="Answer D: Saturn" style="background: linear-gradient(135deg, #fff, #f5f0ff); border-color: var(--nb-black-9345);">
+                    <div class="answer-letter-badge-9345" style="background: var(--nb-purple-9345);">D</div>
+                    <div class="answer-text-9345">Arctic Ocean</div>
+                    <div class="answer-result-icon-9345" id="icon-d-9345" style="display: none;"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- AI Assistant Section -->
+        <div class="ai-assistant-section-9345">
+            <div class="ai-assistant-wrapper-9345">
+                <div class="ai-character-9345">
+                    <div class="ai-character-bubble-9345" id="ai-character-9345" title="Ask Cosmo for a hint!" aria-label="AI Assistant Cosmo">
+                        🤖
+                    </div>
+                    <div class="ai-character-name-9345">Cosmo AI</div>
+                </div>
+
+                <div class="ai-chat-bubble-9345" id="ai-chat-bubble-9345">
+                    <div class="ai-bubble-header-9345">
+                        <div class="ai-bubble-status-dot-9345" id="ai-status-dot-9345" style="background: var(--nb-green-9345);"></div>
+                        <span class="ai-bubble-title-9345" id="ai-bubble-title-9345">Cosmo is ready to help!</span>
+                    </div>
+                    <div class="ai-message-9345" id="ai-message-9345">
+                        <div class="ai-typing-9345" id="ai-typing-9345" style="display: none;">
+                            <div class="ai-typing-dot-9345"></div>
+                            <div class="ai-typing-dot-9345"></div>
+                            <div class="ai-typing-dot-9345"></div>
+                        </div>
+                        <span id="ai-message-text-9345" style="display: block; flex-direction: column; gap: 0.5rem;">🚀 Think it through! Remember what we learned last time. You're doing amazing! 💪</span>
+                    </div>
+                    <button class="ai-hint-btn-9345" id="ai-hint-btn-9345" aria-label="Get a hint from Cosmo" style="display: inline-flex;">💡 Need a Hint?</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Question Button -->
+        <div class="quiz-bottom-bar-9345">
+            <button class="quiz-next-btn-9345" id="quiz-next-btn-9345" aria-label="Go to next question" aria-disabled="true">
+                <i class="fas fa-arrow-right"></i>
+                Next Question
+                <span id="next-btn-xp-9345" style="background: var(--nb-orange-9345); color: var(--nb-black-9345); border: 2px solid var(--nb-black-9345); border-radius: 12px; padding: 0.2rem 0.6rem; font-size: 0.65rem; display: none;">+20 XP</span>
+            </button>
+        </div>
+
+        <!-- Results Screen (hidden initially) -->
+        <div class="quiz-result-screen-9345" id="quiz-result-screen-9345" aria-live="polite">
+            <div class="result-trophy-9345" id="result-trophy-9345">🏆</div>
+            <div class="result-title-9345" id="result-title-9345">Quiz Complete!</div>
+            <div style="font-size: 1rem; font-weight: 600; color: #555; max-width: 360px; line-height: 1.5;" id="result-subtitle-9345">
+                Amazing work, KiddoKing! Cosmo is super proud of you! 🚀
+            </div>
+            <div class="result-score-card-9345">
+                <div class="result-score-big-9345" id="result-score-big-9345">8/10</div>
+                <div class="result-score-label-9345">Correct Answers</div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <div style="background: var(--nb-yellow-9345); border: 3px solid var(--nb-black-9345); border-radius: 12px; padding: 0.6rem 1.2rem; font-family: 'Lexend Mega', sans-serif; font-size: 0.7rem; font-weight: 900; box-shadow: 3px 3px 0 var(--nb-black-9345);">
+                        ⭐ +<span id="result-xp-9345">160</span> XP
+                    </div>
+                    <div style="background: var(--nb-green-9345); border: 3px solid var(--nb-black-9345); border-radius: 12px; padding: 0.6rem 1.2rem; font-family: 'Lexend Mega', sans-serif; font-size: 0.7rem; font-weight: 900; box-shadow: 3px 3px 0 var(--nb-black-9345);">
+                        🏅 Quiz King Badge
+                    </div>
+                </div>
+            </div>
+            <div class="result-actions-9345">
+                <button class="result-btn-primary-9345" id="result-retry-btn-9345">
+                    <i class="fas fa-redo" style="margin-right: 0.5rem;"></i> Try Again
+                </button>
+                <button class="result-btn-secondary-9345" id="result-home-btn-9345">
+                    <i class="fas fa-home" style="margin-right: 0.5rem;"></i> Dashboard
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ============================================ -->
+    <!-- TOP SECTION: Gamified User Profile Dashboard -->
+    <!-- ============================================ -->
+    <section class="dashboard-hero-9345">
+        <div class="dashboard-hero-inner-9345">
+            <div class="profile-block-9345">
+                <div class="avatar-wrapper-9345">
+                    <div class="avatar-ring-9345">
+                        <img src="https://placehold.co/100x100/FFDE59/0e0e0e?text=😎" id="dashboard-avatar-img-9345" alt="Student avatar KiddoKing" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="avatar-level-badge-9345">L12</div>
+                </div>
+                <div class="profile-info-9345">
+                    <div class="profile-greeting-9345">👋 Welcome back,</div>
+                    <div class="profile-name-9345">KiddoKing!</div>
+                    <div class="profile-level-info-9345">
+                        <span class="level-tag-9345">⚔️ Level 12</span>
+                        <span class="xp-pill-9345">🔥 24-day streak</span>
+                    </div>
+                    <div class="rewards-strip-9345" style="margin-top: 0.5rem;">
+                        <div class="reward-chip-9345" style="background: var(--nb-yellow-9345);">⭐ 1,450 XP</div>
+                        <div class="reward-chip-9345" style="background: var(--nb-pink-9345);">🏆 #4 Rank</div>
+                        <div class="reward-chip-9345" style="background: var(--nb-blue-9345);">💎 8 Badges</div>
+                    </div>
+                </div>
+            </div>
+            <div class="xp-bar-section-9345">
+                <div class="xp-bar-label-9345">
+                    <span class="xp-bar-title-9345">🚀 Progress to Level 13</span>
+                    <span class="xp-bar-numbers-9345">1,450 / 2,000 XP</span>
+                </div>
+                <div class="xp-bar-track-9345">
+                    <div class="xp-bar-fill-9345" id="xp-bar-fill-9345" style="width: 72%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 700; opacity: 0.7;">
+                    <span>Level 12</span>
+                    <span>Only <strong>550 XP</strong> to go! 💪</span>
+                    <span>Level 13</span>
+                </div>
+            </div>
+            <div class="badges-section-9345">
+                <div class="badges-header-9345">
+                    <span class="badges-title-9345">🏅 Earned Badges &amp; Rewards</span>
+                    <span class="badges-count-9345">8 / 20</span>
+                </div>
+                <div class="badges-scroll-9345" id="badges-scroll-9345">
+                    <div class="badge-item-9345" title="Math Wizard — Earned!"><div class="badge-icon-9345" style="background: var(--nb-yellow-9345);">🧙</div><span class="badge-name-9345">Math Wizard</span></div>
+                    <div class="badge-item-9345" title="Speed Racer — Earned!"><div class="badge-icon-9345" style="background: var(--nb-orange-9345);">🏎️</div><span class="badge-name-9345">Speed Racer</span></div>
+                    <div class="badge-item-9345" title="Spelling Bee — Earned!"><div class="badge-icon-9345" style="background: var(--nb-pink-9345);">🐝</div><span class="badge-name-9345">Spelling Bee</span></div>
+                    <div class="badge-item-9345" title="Science Star — Earned!"><div class="badge-icon-9345" style="background: var(--nb-green-9345);">🔬</div><span class="badge-name-9345">Sci Star</span></div>
+                    <div class="badge-item-9345" title="Streak Master — Earned!"><div class="badge-icon-9345" style="background: var(--nb-purple-9345);">🔥</div><span class="badge-name-9345">Streak Master</span></div>
+                    <div class="badge-item-9345" title="Art Champion — Earned!"><div class="badge-icon-9345" style="background: var(--nb-blue-9345);">🎨</div><span class="badge-name-9345">Art Champ</span></div>
+                    <div class="badge-item-9345" title="Quiz King — Earned!"><div class="badge-icon-9345" style="background: var(--nb-yellow-9345);">👑</div><span class="badge-name-9345">Quiz King</span></div>
+                    <div class="badge-item-9345" title="Night Owl — Earned!"><div class="badge-icon-9345" style="background: var(--nb-pink-9345);">🦉</div><span class="badge-name-9345">Night Owl</span></div>
+                    <div class="badge-item-9345" title="Bookworm — Locked!"><div class="badge-icon-9345 locked-9345" style="background: #ddd;">📚</div><span class="badge-name-9345" style="opacity:0.5;">Bookworm</span></div>
+                    <div class="badge-item-9345" title="Robot Builder — Locked!"><div class="badge-icon-9345 locked-9345" style="background: #ddd;">🤖</div><span class="badge-name-9345" style="opacity:0.5;">Robot Builder</span></div>
+                    <div class="badge-item-9345" title="World Explorer — Locked!"><div class="badge-icon-9345 locked-9345" style="background: #ddd;">🌍</div><span class="badge-name-9345" style="opacity:0.5;">Explorer</span></div>
+                    <div class="badge-item-9345" title="Super Saver — Locked!"><div class="badge-icon-9345 locked-9345" style="background: #ddd;">🦸</div><span class="badge-name-9345" style="opacity:0.5;">Super Saver</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path -->
+    <section class="learning-path-section-9345">
+        <div class="section-header-9345">
+            <div>
+                <div class="section-title-main-9345">🤖 Your Learning Path</div>
+                <div class="ai-badge-9345"><i class="fas fa-magic"></i> AI-Personalized for You</div>
+            </div>
+            <a href="#" class="view-all-link-9345">VIEW ALL <i class="fas fa-arrow-right" style="margin-left:0.3rem;"></i></a>
+        </div>
+        <div class="lessons-scroll-container-9345">
+            <button class="scroll-arrow-9345 scroll-arrow-left-9345" id="scroll-left-btn-9345" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
+            <div class="lessons-scroll-9345" id="lessons-scroll-9345">
+                <div class="lesson-card-9345">
+                    <div class="lesson-card-thumb-9345" style="background: linear-gradient(135deg, #ff914d, #ffde59);"><span style="font-size: 3.5rem;">🎬</span><span class="lesson-type-pill-9345" style="background: #ff914d; color: #fff;"><i class="fas fa-play-circle"></i> Video</span><span class="lesson-ai-chip-9345">✨ AI Pick</span></div>
+                    <div class="lesson-card-body-9345">
+                        <div class="lesson-subject-tag-9345" style="color: var(--nb-orange-9345);">📐 Math</div>
+                        <div class="lesson-title-9345">Fractions Made Fun!</div>
+                        <div class="lesson-meta-9345"><i class="fas fa-clock"></i> 8 min <span>•</span><i class="fas fa-star" style="color: var(--nb-yellow-9345);"></i> Easy</div>
+                        <div class="lesson-progress-wrap-9345">
+                            <div class="lesson-progress-label-9345"><span>Progress</span><span>65%</span></div>
+                            <div class="lesson-progress-track-9345"><div class="lesson-progress-fill-9345" id="lesson-prog-1-9345" style="background: var(--nb-orange-9345); width: 65%;"></div></div>
+                        </div>
+                        <button class="lesson-start-btn-9345" style="background: var(--nb-orange-9345); color: var(--nb-black-9345);">▶ Continue</button>
+                    </div>
+                </div>
+                <div class="lesson-card-9345">
+                    <div class="lesson-card-thumb-9345" style="background: linear-gradient(135deg, #38b6ff, #b497ff);"><span style="font-size: 3.5rem;">🃏</span><span class="lesson-type-pill-9345" style="background: #38b6ff; color: #fff;"><i class="fas fa-layer-group"></i> Flashcard</span><span class="lesson-ai-chip-9345">🆕 New</span></div>
+                    <div class="lesson-card-body-9345">
+                        <div class="lesson-subject-tag-9345" style="color: var(--nb-blue-9345);">📖 Reading</div>
+                        <div class="lesson-title-9345">Sight Words: Level 3</div>
+                        <div class="lesson-meta-9345"><i class="fas fa-clock"></i> 5 min <span>•</span><i class="fas fa-star" style="color: var(--nb-yellow-9345);"></i> Medium</div>
+                        <div class="lesson-progress-wrap-9345">
+                            <div class="lesson-progress-label-9345"><span>Progress</span><span>0%</span></div>
+                            <div class="lesson-progress-track-9345"><div class="lesson-progress-fill-9345" id="lesson-prog-2-9345" style="background: var(--nb-blue-9345); width: 0%;"></div></div>
+                        </div>
+                        <button class="lesson-start-btn-9345">🚀 Start Lesson</button>
+                    </div>
+                </div>
+                <div class="lesson-card-9345">
+                    <div class="lesson-card-thumb-9345" style="background: linear-gradient(135deg, #22c55e, #38b6ff);"><span style="font-size: 3.5rem;">🧩</span><span class="lesson-type-pill-9345" style="background: #22c55e; color: #fff;"><i class="fas fa-question-circle"></i> Quiz</span><span class="lesson-ai-chip-9345">🔥 Hot</span></div>
+                    <div class="lesson-card-body-9345">
+                        <div class="lesson-subject-tag-9345" style="color: var(--nb-green-9345);">🔬 Science</div>
+                        <div class="lesson-title-9345">Solar System Quiz Blast</div>
+                        <div class="lesson-meta-9345"><i class="fas fa-clock"></i> 10 min <span>•</span><i class="fas fa-star" style="color: var(--nb-yellow-9345);"></i> Hard</div>
+                        <div class="lesson-progress-wrap-9345">
+                            <div class="lesson-progress-label-9345"><span>Progress</span><span>30%</span></div>
+                            <div class="lesson-progress-track-9345"><div class="lesson-progress-fill-9345" id="lesson-prog-3-9345" style="background: var(--nb-green-9345); width: 30%;"></div></div>
+                        </div>
+                        <button class="lesson-start-btn-9345" style="background: var(--nb-green-9345); color: var(--nb-black-9345);">▶ Continue</button>
+                    </div>
+                </div>
+                <div class="lesson-card-9345">
+                    <div class="lesson-card-thumb-9345" style="background: linear-gradient(135deg, #b497ff, #ff85c0);"><span style="font-size: 3.5rem;">🎭</span><span class="lesson-type-pill-9345" style="background: var(--nb-purple-9345); color: var(--nb-black-9345);"><i class="fas fa-play-circle"></i> Video</span><span class="lesson-ai-chip-9345">⭐ Top Pick</span></div>
+                    <div class="lesson-card-body-9345">
+                        <div class="lesson-subject-tag-9345" style="color: var(--nb-purple-9345);">🎨 Art</div>
+                        <div class="lesson-title-9345">Drawing with Shapes</div>
+                        <div class="lesson-meta-9345"><i class="fas fa-clock"></i> 12 min <span>•</span><i class="fas fa-star" style="color: var(--nb-yellow-9345);"></i> Easy</div>
+                        <div class="lesson-progress-wrap-9345">
+                            <div class="lesson-progress-label-9345"><span>Progress</span><span>0%</span></div>
+                            <div class="lesson-progress-track-9345"><div class="lesson-progress-fill-9345" id="lesson-prog-4-9345" style="background: var(--nb-purple-9345); width: 0%;"></div></div>
+                        </div>
+                        <button class="lesson-start-btn-9345" style="background: var(--nb-purple-9345); color: var(--nb-black-9345);">🚀 Start Lesson</button>
+                    </div>
+                </div>
+                <div class="lesson-card-9345">
+                    <div class="lesson-card-thumb-9345" style="background: linear-gradient(135deg, #ffde59, #ff914d);"><span style="font-size: 3.5rem;">➕</span><span class="lesson-type-pill-9345" style="background: var(--nb-yellow-9345); color: var(--nb-black-9345);"><i class="fas fa-layer-group"></i> Flashcard</span><span class="lesson-ai-chip-9345">📈 Level Up</span></div>
+                    <div class="lesson-card-body-9345">
+                        <div class="lesson-subject-tag-9345" style="color: var(--nb-orange-9345);">📐 Math</div>
+                        <div class="lesson-title-9345">Times Tables Turbo</div>
+                        <div class="lesson-meta-9345"><i class="fas fa-clock"></i> 6 min <span>•</span><i class="fas fa-star" style="color: var(--nb-yellow-9345);"></i> Medium</div>
+                        <div class="lesson-progress-wrap-9345">
+                            <div class="lesson-progress-label-9345"><span>Progress</span><span>88%</span></div>
+                            <div class="lesson-progress-track-9345"><div class="lesson-progress-fill-9345" id="lesson-prog-5-9345" style="background: var(--nb-orange-9345); width: 88%;"></div></div>
+                        </div>
+                        <button class="lesson-start-btn-9345" style="background: var(--nb-yellow-9345); color: var(--nb-black-9345);">▶ Continue</button>
+                    </div>
+                </div>
+                <div class="lesson-card-9345">
+                    <div class="lesson-card-thumb-9345" style="background: linear-gradient(135deg, #ff85c0, #b497ff);"><span style="font-size: 3.5rem;">🌍</span><span class="lesson-type-pill-9345" style="background: var(--nb-pink-9345); color: var(--nb-black-9345);"><i class="fas fa-question-circle"></i> Quiz</span><span class="lesson-ai-chip-9345">✨ AI Pick</span></div>
+                    <div class="lesson-card-body-9345">
+                        <div class="lesson-subject-tag-9345" style="color: var(--nb-pink-9345);">🌐 Geography</div>
+                        <div class="lesson-title-9345">World Capitals Challenge</div>
+                        <div class="lesson-meta-9345"><i class="fas fa-clock"></i> 7 min <span>•</span><i class="fas fa-star" style="color: var(--nb-yellow-9345);"></i> Hard</div>
+                        <div class="lesson-progress-wrap-9345">
+                            <div class="lesson-progress-label-9345"><span>Progress</span><span>0%</span></div>
+                            <div class="lesson-progress-track-9345"><div class="lesson-progress-fill-9345" id="lesson-prog-6-9345" style="background: var(--nb-pink-9345); width: 0%;"></div></div>
+                        </div>
+                        <button class="lesson-start-btn-9345" style="background: var(--nb-pink-9345); color: var(--nb-black-9345);">🚀 Start Lesson</button>
+                    </div>
+                </div>
+            </div>
+            <button class="scroll-arrow-9345 scroll-arrow-right-9345" id="scroll-right-btn-9345" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Mini Leaderboard -->
+    <section class="mini-leaderboard-section-9345">
+        <div class="mini-lb-header-9345">
+            <div>
+                <div class="mini-lb-title-9345"><span class="float-star-9345">🏆</span><span class="float-star-9345"> Class</span><span class="float-star-9345"> Legends</span></div>
+                <div class="mini-lb-subtitle-9345">Updated every hour — keep grinding! 💪</div>
+            </div>
+            <button class="view-all-btn-9345" id="view-all-lb-btn-9345"><i class="fas fa-list-ol" style="margin-right:0.5rem;"></i> Full Leaderboard</button>
+        </div>
+        <div class="mini-lb-list-9345">
+            <div class="mini-lb-item-9345"><span class="lb-crown-9345">👑</span><div class="lb-rank-num-9345 rank-1-9345">1</div><div class="lb-avatar-9345" style="background: var(--nb-pink-9345);">🦊</div><div class="lb-info-9345"><div class="lb-name-9345">SuperSonicSam</div><div class="lb-level-tag-9345">Level 15 · Math Wizard</div></div><div class="lb-score-block-9345"><div class="lb-pts-9345">12,400</div><div class="lb-pts-label-9345">Brain Pts</div></div></div>
+            <div class="mini-lb-item-9345"><div class="lb-rank-num-9345 rank-2-9345">2</div><div class="lb-avatar-9345" style="background: var(--nb-blue-9345);">🐸</div><div class="lb-info-9345"><div class="lb-name-9345">MathMasterMind</div><div class="lb-level-tag-9345">Level 14 · Quiz King</div></div><div class="lb-score-block-9345"><div class="lb-pts-9345">11,950</div><div class="lb-pts-label-9345">Brain Pts</div></div></div>
+            <div class="mini-lb-item-9345"><div class="lb-rank-num-9345 rank-3-9345">3</div><div class="lb-avatar-9345" style="background: var(--nb-green-9345);">🐼</div><div class="lb-info-9345"><div class="lb-name-9345">PixelQueen</div><div class="lb-level-tag-9345">Level 13 · Art Champ</div></div><div class="lb-score-block-9345"><div class="lb-pts-9345">11,200</div><div class="lb-pts-label-9345">Brain Pts</div></div></div>
+            <div class="lb-gap-row-9345"><div class="lb-gap-line-9345"></div><span class="lb-gap-text-9345">↓ 350 pts gap ↓</span><div class="lb-gap-line-9345"></div></div>
+            <div class="mini-lb-item-9345 is-you-9345"><div class="lb-rank-num-9345 rank-you-9345">#4</div><div class="lb-avatar-9345" style="background: var(--nb-orange-9345); border-color: var(--nb-yellow-9345);">😎</div><div class="lb-info-9345"><div class="lb-name-9345">KiddoKing <span style="font-size:0.7rem; color: var(--nb-yellow-9345); background: rgba(255,222,89,0.2); padding: 0.1rem 0.4rem; border-radius: 4px; margin-left:0.3rem;">YOU</span></div><div class="lb-level-tag-9345" style="color: rgba(255,255,255,0.6);">Level 12 · Streak Master</div></div><div class="lb-score-block-9345"><div class="lb-pts-9345">10,850</div><div class="lb-pts-label-9345">Brain Pts</div></div></div>
+            <div class="mini-lb-item-9345"><div class="lb-rank-num-9345" style="color:#fff; border-color: rgba(255,255,255,0.2);">5</div><div class="lb-avatar-9345" style="background: var(--nb-purple-9345);">🐱</div><div class="lb-info-9345"><div class="lb-name-9345">NinjaNoelle</div><div class="lb-level-tag-9345">Level 11 · Speed Racer</div></div><div class="lb-score-block-9345"><div class="lb-pts-9345">10,200</div><div class="lb-pts-label-9345">Brain Pts</div></div></div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="bottom-cta-section-9345">
+        <div class="bottom-cta-text-9345">📚 Ready to Level Up?</div>
+        <div class="bottom-cta-sub-9345">Explore 200+ AI-powered lessons across all subjects</div>
+        <button class="view-all-lessons-btn-9345" id="view-all-lessons-btn-9345"><i class="fas fa-rocket"></i> VIEW ALL LESSONS <i class="fas fa-arrow-right"></i></button>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero-9345">
+        <div class="hero-content-9345">
+            <div class="badge-9345">NEW WORLD UNLOCKED!</div>
+            <h1 class="hero-title-9345">Play Your Way to <span>Smart.</span></h1>
+            <p class="hero-desc-9345">Master math, science, and reading through epic games and puzzles. No boring lessons allowed!</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="cta-btn-9345" style="width: auto; padding: 1rem 2rem;" id="hero-cta-9345">START QUEST</button>
+            </div>
+        </div>
+        <div class="hero-image-9345">
+            <div class="character-frame-9345">
+                <img src="https://placehold.co/400x400/000000/FFFFFF?text=FUN+BOT" id="hero-img-9345" alt="Robot Character" style="width:100%; border:3px solid black;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects -->
+    <section class="subjects-section-9345">
+        <h2 class="section-title-9345">Choose Your Adventure</h2>
+        <div class="subject-grid-9345">
+            <div class="subject-card-9345"><div class="subject-icon-9345 bg-pink-9345"><i class="fas fa-calculator"></i></div><h3 class="subject-name-9345">Math Wizards</h3><p>Blast through multiplication and geometry with magical spells.</p></div>
+            <div class="subject-card-9345"><div class="subject-icon-9345 bg-blue-9345"><i class="fas fa-book-open"></i></div><h3 class="subject-name-9345">Story Hunters</h3><p>Read epic tales and solve mysteries hidden in ancient texts.</p></div>
+            <div class="subject-card-9345"><div class="subject-icon-9345 bg-green-9345"><i class="fas fa-flask"></i></div><h3 class="subject-name-9345">Science Lab</h3><p>Experiment with physics and chemistry in our digital lab.</p></div>
+            <div class="subject-card-9345"><div class="subject-icon-9345 bg-purple-9345"><i class="fas fa-palette"></i></div><h3 class="subject-name-9345">Art Studio</h3><p>Design your own characters and paint vibrant digital worlds.</p></div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-strip-9345">
+        <div class="stat-box-9345"><span class="stat-value-9345">24</span><span class="stat-label-9345">Day Streak</span></div>
+        <div class="stat-box-9345"><span class="stat-value-9345" style="color: var(--nb-purple-9345);">1,450</span><span class="stat-label-9345">Brain Points</span></div>
+        <div class="stat-box-9345"><span class="stat-value-9345" style="color: var(--nb-green-9345);">8</span><span class="stat-label-9345">Badges Won</span></div>
+        <div class="stat-box-9345"><span class="stat-value-9345" style="color: var(--nb-pink-9345);">#4</span><span class="stat-label-9345">Class Rank</span></div>
+    </section>
+
+    <!-- Daily Quest -->
+    <section class="quest-area-9345">
+        <div class="quest-card-9345">
+            <div class="quest-header-9345">
+                <div>
+                    <h2 class="subject-name-9345" style="font-size: 1.75rem;">Today's Main Quest</h2>
+                    <p style="font-weight: 700; color: #555;">The Fraction Fortress Defense</p>
+                </div>
+                <span class="quest-tag-9345">HARD</span>
+            </div>
+            <p>Defend the fortress by solving 10 fraction puzzles before the timer runs out. Earn double EXP today!</p>
+            <div class="progress-bar-container-9345">
+                <div class="progress-fill-9345" id="quest-progress-9345" style="width: 60%;"></div>
+                <span style="position: absolute; right: 10px; top: 4px; font-weight: 900; font-size: 0.75rem;">6/10 COMPLETED</span>
+            </div>
+            <button class="cta-btn-9345">CONTINUE QUEST</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="subject-card-9345 bg-yellow-9345" style="text-align: left; align-items: flex-start; padding: 1.5rem;">
+                <h4 class="subject-name-9345"><i class="fas fa-trophy"></i> Achievement Tracker</h4>
+                <p style="font-size: 0.875rem;">Only 50 more points until you reach Level 13!</p>
+            </div>
+            <div class="subject-card-9345 bg-white" style="text-align: left; align-items: flex-start; padding: 1.5rem; border-color: var(--nb-black-9345);">
+                <h4 class="subject-name-9345"><i class="fas fa-star"></i> Daily Challenge</h4>
+                <p style="font-size: 0.875rem;">Spell 5 words correctly to win the "Spelling Bee" badge.</p>
+                <button class="cta-btn-9345" style="margin-top: 1rem; padding: 0.5rem;">GO</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="leaderboard-9345">
+        <h2 class="section-title-9345">Top Scholars</h2>
+        <div class="leaderboard-list-9345">
+            <div class="leader-item-9345" style="background: var(--nb-yellow-9345);"><div class="rank-9345">1</div><img src="https://placehold.co/40x40/FF85C0/000000?text=🦊" alt="SuperSonicSam" id="u1-9345" style="border: 2px solid black; border-radius: 50%;"><div class="leader-name-9345">SuperSonicSam</div><div class="leader-pts-9345">12,400 pts</div></div>
+            <div class="leader-item-9345"><div class="rank-9345">2</div><img src="https://placehold.co/40x40/38B6FF/000000?text=🐸" alt="MathMasterMind" id="u2-9345" style="border: 2px solid black; border-radius: 50%;"><div class="leader-name-9345">MathMasterMind</div><div class="leader-pts-9345">11,950 pts</div></div>
+            <div class="leader-item-9345"><div class="rank-9345">3</div><img src="https://placehold.co/40x40/22C55E/000000?text=🐼" alt="PixelQueen" id="u3-9345" style="border: 2px solid black; border-radius: 50%;"><div class="leader-name-9345">PixelQueen</div><div class="leader-pts-9345">11,200 pts</div></div>
+            <div class="leader-item-9345" style="border-bottom: none;"><div class="rank-9345" style="background: var(--nb-pink-9345);">4</div><img src="https://placehold.co/40x40/FF914D/000000?text=😎" alt="KiddoKing" id="u4-9345" style="border: 2px solid black; border-radius: 50%;"><div class="leader-name-9345">You (KiddoKing)</div><div class="leader-pts-9345">10,850 pts</div></div>
+        </div>
+    </section>
+
+    <!-- Parents Portal -->
+    <section class="quest-area-9345" style="background: var(--nb-green-9345);">
+        <div class="hero-content-9345">
+            <h2 class="hero-title-9345" style="font-size: 2rem;">For The Grown-Ups</h2>
+            <p class="hero-desc-9345">Track your child's progress, set screen time limits, and customize the curriculum. All in one simple dashboard.</p>
+            <button class="cta-btn-9345" id="parent-dashboard-btn-9345" style="background: #fff; color: #000; width: fit-content; padding: 1rem 2rem;">PARENTS DASHBOARD</button>
+        </div>
+        <div style="display: flex; justify-content: center; align-items: center;">
+            <div style="background: #fff; border: var(--nb-border-9345); box-shadow: var(--nb-shadow-9345); padding: 1.5rem; transform: rotate(-3deg);">
+                <img src="https://placehold.co/300x200/FFFFFF/000000?text=PROGRESS+REPORT" id="parent-img-9345" alt="Progress report" style="width:100%; border:2px solid black;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-9345">
+        <div class="footer-grid-9345">
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <a href="#" class="logo-9345" style="width: fit-content;">KIDDO-LOGIC</a>
+                <p style="font-weight: 700; max-width: 300px;">Learning is the ultimate superpower. Join the quest today!</p>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <a href="#" style="font-size: 1.5rem; color: #000;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="font-size: 1.5rem; color: #000;"><i class="fab fa-youtube"></i></a>
+                    <a href="#" style="font-size: 1.5rem; color: #000;"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h4 style="font-family: 'Lexend Mega', sans-serif; margin-bottom: 1rem; text-transform: uppercase;">Games</h4>
+                    <ul style="list-style: none; font-weight: 600; display: flex; flex-direction: column; gap: 0.5rem;"><li>Math Worlds</li><li>Spelling Bee</li><li>Science Lab</li><li>Art Studio</li></ul>
+                </div>
+                <div>
+                    <h4 style="font-family: 'Lexend Mega', sans-serif; margin-bottom: 1rem; text-transform: uppercase;">Company</h4>
+                    <ul style="list-style: none; font-weight: 600; display: flex; flex-direction: column; gap: 0.5rem;"><li>About Us</li><li>Support</li><li>Privacy Policy</li><li>Terms of Play</li></ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-9345">© 2024 KiddoLogic Education. Keep exploring!</div>
+    </footer>
+
+</div>
+
+<script>
+(function() {
+
+    /* ─── QUIZ DATA ─── */
+    var quizQuestions = [
+        {
+            q: "Which planet is known as the \"Red Planet\" in our Solar System?",
+            answers: ["Jupiter", "Mars", "Venus", "Saturn"],
+            correct: 1,
+            subject: "🔬 Science — Solar System",
+            xp: 20,
+            aiCorrect: "🎉 Incredible! You're a Space Explorer! Mars gets its reddish color from iron oxide — that's rust — on its surface. You're on fire today! 🔥",
+            aiWrong: "Oops! The correct answer is <strong>Mars</strong>! 🪐 Mars appears red because its surface is covered in iron oxide, which is basically rust. You've got this — try the next one!",
+            aiHint: "🌟 Think about colors! This planet has a famous reddish appearance when you look at it in the night sky. It's the 4th planet from the Sun!"
+        },
+        {
+            q: "How many sides does a hexagon have?",
+            answers: ["5 sides", "6 sides", "7 sides", "8 sides"],
+            correct: 1,
+            subject: "📐 Math — Shapes",
+            xp: 15,
+            aiCorrect: "Woohoo! 🎊 A hexagon has 6 sides! Fun fact: honeycombs are made of hexagons because it's the most efficient shape in nature! You're a Math Wizard! 🧙",
+            aiWrong: "Not quite! The answer is <strong>6 sides</strong>! 🔷 Hexa means 6 in Greek — hexagon literally means \"six corners\". Keep going, you're doing amazing!",
+            aiHint: "💡 The prefix 'hex' comes from Greek and means a specific number. Think about hexagonal honeycomb patterns made by bees! 🐝"
+        },
+        {
+            q: "What is the largest ocean on Earth?",
+            answers: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
+            correct: 2,
+            subject: "🌐 Geography — Oceans",
+            xp: 15,
+            aiCorrect: "Splash-tastic! 🌊 The Pacific Ocean covers more than 30% of Earth's entire surface! It's so huge, all of Earth's continents could fit inside it. You're brilliant! ⭐",
+            aiWrong: "So close! The answer is the <strong>Pacific Ocean</strong>! 🌊 It's the largest and deepest ocean, covering about 165 million square kilometres. Keep swimming — you're getting stronger!",
+            aiHint: "🗺️ This ocean borders both Asia and the Americas. Its name comes from a Latin word meaning 'peaceful'. It's also the deepest ocean on Earth!"
+        },
+        {
+            q: "Which of these animals is a mammal?",
+            answers: ["Goldfish", "Eagle", "Dolphin", "Frog"],
+            correct: 2,
+            subject: "🔬 Science — Animals",
+            xp: 20,
+            aiCorrect: "Amazing! 🐬 Dolphins are mammals just like us! They breathe air, are warm-blooded, and nurse their babies with milk. You know your animals! 🏆",
+            aiWrong: "Good try! The answer is <strong>Dolphin</strong>! 🐬 Even though dolphins live in the water, they breathe air through a blowhole and nurse their young — that makes them mammals! Keep it up!",
+            aiHint: "🦁 Mammals are warm-blooded, breathe air, and feed their babies milk. One of these answers lives in the ocean but is NOT a fish! Think carefully! 🤔"
+        },
+        {
+            q: "What is 8 × 7?",
+            answers: ["54", "56", "48", "63"],
+            correct: 1,
+            subject: "📐 Math — Multiplication",
+            xp: 10,
+            aiCorrect: "BOOM! 💥 8 × 7 = 56! Your times tables are super strong! Did you know 56 = 7 × 8 in reverse too? Math is so cool! You're a Times Table Champion! 🏅",
+            aiWrong: "Almost! The answer is <strong>56</strong>! 🔢 Try counting: 8, 16, 24, 32, 40, 48, 56 — that's 7 jumps of 8! Practice makes perfect! You've totally got this!",
+            aiHint: "🧮 Try skip counting by 8s: 8, 16, 24, 32... keep going until you've counted 7 times! Or try 7 × 8 in your head — same answer! 💡"
+        },
+        {
+            q: "Which planet has beautiful rings around it?",
+            answers: ["Neptune", "Jupiter", "Saturn", "Uranus"],
+            correct: 2,
+            subject: "🔬 Science — Solar System",
+            xp: 15,
+            aiCorrect: "Ring ring! 💍 Saturn is famous for its spectacular ring system made of ice and rock! It also has 146 moons! You're a true Space Explorer! 🚀",
+            aiWrong: "Great guess! The answer is <strong>Saturn</strong>! 💫 Saturn's rings are made of billions of chunks of ice and rock. They stretch out 282,000 km but are only about 30m thick!",
+            aiHint: "🪐 This planet is the 6th from the Sun and is famous for its spectacular ring system visible even with a small telescope! It's a gas giant! 🌌"
+        },
+        {
+            q: "What do plants need to make their own food?",
+            answers: ["Rain & wind", "Sunlight, water & CO₂", "Soil & insects", "Fire & heat"],
+            correct: 1,
+            subject: "🔬 Science — Plants",
+            xp: 20,
+            aiCorrect: "Photosynthesis pro! ☀️ Plants use sunlight, water, and carbon dioxide to make food and release oxygen. That's why trees are so important for our planet! 🌳",
+            aiWrong: "Close! The answer is <strong>Sunlight, water & CO₂</strong>! 🌿 This process is called photosynthesis — plants are like little solar-powered food factories! Really cool, right?",
+            aiHint: "🌱 Think about what you'd need to survive: food, water, air... Plants are similar! They also need something from the sky that we get every day! ☀️"
+        },
+        {
+            q: "How many continents are there on Earth?",
+            answers: ["5", "6", "7", "8"],
+            correct: 2,
+            subject: "🌐 Geography — Earth",
+            xp: 10,
+            aiCorrect: "World traveller! 🌍 There are 7 continents: Africa, Antarctica, Asia, Australia, Europe, North America, and South America. You know your planet! 🏆",
+            aiWrong: "Not quite! The answer is <strong>7 continents</strong>! 🗺️ Africa, Antarctica, Asia, Australia, Europe, North America, South America — try to memorise them all! You're doing great!",
+            aiHint: "🗺️ Think of the 7 large landmasses on a world map. They include Africa, Asia, Europe, and the Americas... count them on your fingers! ✋"
+        },
+        {
+            q: "What is the smallest planet in our Solar System?",
+            answers: ["Mars", "Pluto", "Mercury", "Earth"],
+            correct: 2,
+            subject: "🔬 Science — Solar System",
+            xp: 20,
+            aiCorrect: "Tiny but mighty! ☿ Mercury is the smallest planet AND the closest to the Sun! Even though Pluto is tiny, it's now classified as a dwarf planet. Great knowledge! 🌟",
+            aiWrong: "Good try! The answer is <strong>Mercury</strong>! ☿ Mercury is the smallest of the 8 official planets. Pluto was reclassified as a dwarf planet in 2006! Keep up the great work!",
+            aiHint: "🪐 This planet is also the closest to the Sun! Remember — Pluto is no longer classified as an official planet. Think about which of the remaining options is smallest! 🔭"
+        },
+        {
+            q: "What is the chemical symbol for water?",
+            answers: ["CO₂", "O₂", "H₂O", "NaCl"],
+            correct: 2,
+            subject: "🔬 Science — Chemistry",
+            xp: 25,
+            aiCorrect: "Chemistry genius! 🧪 H₂O means 2 hydrogen atoms + 1 oxygen atom! Water is one of the most essential molecules in the universe. You CRUSHED this quiz! 🏆🎉",
+            aiWrong: "Almost there! The answer is <strong>H₂O</strong>! 💧 H stands for Hydrogen (2 atoms) and O stands for Oxygen (1 atom). That's what makes water! Science is amazing! 🔬",
+            aiHint: "💧 Water is made of two types of atoms! H stands for Hydrogen and O stands for Oxygen. The small numbers tell you how many of each atom there is! 🧪"
+        }
+    ];
+
+    var currentQuestion = 2; // Start at question 3 (0-indexed)
+    var score = 60;
+    var correctCount = 2;
+    var answered = false;
+    var hintShown = false;
+
+    var aiMessages = {
+        idle: [
+            "👋 Hey KiddoKing! Ready to show what you know? Pick your answer — I believe in you! 🌟",
+            "🤔 Take your time! Read the question carefully. You've got this, superstar! ⭐",
+            "🚀 Think it through! Remember what we learned last time. You're doing amazing! 💪",
+            "🌈 No rush! Every great explorer thinks before they leap. What's your best answer? 🧭"
+        ]
+    };
+
+    /* ─── DOM Elements ─── */
+    var questionText = document.getElementById('quiz-question-text-9345');
+    var questionNumber = document.getElementById('quiz-q-number-9345');
+    var fraction = document.getElementById('quiz-fraction-9345');
+    var progressFill = document.getElementById('quiz-progress-fill-9345');
+    var scoreDisplay = document.getElementById('quiz-score-display-9345');
+    var answersGrid = document.getElementById('quiz-answers-grid-9345');
+    var aiMessage = document.getElementById('ai-message-text-9345');
+    var aiTyping = document.getElementById('ai-typing-9345');
+    var aiChatBubble = document.getElementById('ai-chat-bubble-9345');
+    var aiBubbleTitle = document.getElementById('ai-bubble-title-9345');
+    var aiStatusDot = document.getElementById('ai-status-dot-9345');
+    var aiHintBtn = document.getElementById('ai-hint-btn-9345');
+    var nextBtn = document.getElementById('quiz-next-btn-9345');
+    var nextBtnXp = document.getElementById('next-btn-xp-9345');
+    var quitBtn = document.getElementById('quiz-quit-btn-9345');
+    var resultScreen = document.getElementById('quiz-result-screen-9345');
+    var quizScreen = document.getElementById('quiz-screen-9345');
+    var xpToast = document.getElementById('xp-toast-9345');
+    var xpToastMsg = document.getElementById('xp-toast-msg-9345');
+    var xpToastIcon = document.getElementById('xp-toast-icon-9345');
+
+    var answerCards = [
+        document.getElementById('ans-a-9345'),
+        document.getElementById('ans-b-9345'),
+        document.getElementById('ans-c-9345'),
+        document.getElementById('ans-d-9345')
+    ];
+
+    var answerIcons = [
+        document.getElementById('icon-a-9345'),
+        document.getElementById('icon-b-9345'),
+        document.getElementById('icon-c-9345'),
+        document.getElementById('icon-d-9345')
+    ];
+
+    var answerColors = [
+        { bg: 'linear-gradient(135deg, #fff, #fff0f9)', badge: 'var(--nb-pink-9345)' },
+        { bg: 'linear-gradient(135deg, #fff, #fff9e6)', badge: 'var(--nb-yellow-9345)' },
+        { bg: 'linear-gradient(135deg, #fff, #f0f9ff)', badge: 'var(--nb-blue-9345)' },
+        { bg: 'linear-gradient(135deg, #fff, #f5f0ff)', badge: 'var(--nb-purple-9345)' }
+    ];
+
+    var letters = ['A', 'B', 'C', 'D'];
+
+    function loadQuestion(idx) {
+        answered = false;
+        hintShown = false;
+        var qData = quizQuestions[idx];
+        var qNum = idx + 1;
+        var total = quizQuestions.length;
+        var progressPct = Math.round((qNum - 1) / total * 100);
+
+        questionText.style.opacity = '0';
+        setTimeout(function() {
+            questionText.textContent = qData.q;
+            questionText.style.opacity = '1';
+            questionText.style.transition = 'opacity 0.3s ease';
+        }, 150);
+
+        questionNumber.textContent = 'Question ' + qNum + ' of ' + total;
+        fraction.textContent = 'Question ' + qNum + ' of ' + total;
+        progressFill.style.width = progressPct + '%';
+
+        // Update aria
+        var progressTrack = progressFill.parentElement;
+        progressTrack.setAttribute('aria-valuenow', progressPct);
+
+        // Update subject tag
+        var subjectTag = document.querySelector('.quiz-subject-tag-9345');
+        if (subjectTag) subjectTag.innerHTML = '<i class="fas fa-flask"></i> ' + qData.subject;
+
+        // Reset answer cards
+        answerCards.forEach(function(card, i) {
+            card.className = 'quiz-answer-card-9345';
+            card.style.background = answerColors[i].bg;
+            card.style.borderColor = 'var(--nb-black-9345)';
+            card.removeAttribute('aria-disabled');
+
+            var badge = card.querySelector('.answer-letter-badge-9345');
+            badge.style.background = answerColors[i].badge;
+            badge.textContent = letters[i];
+
+            var textEl = card.querySelector('.answer-text-9345');
+            textEl.textContent = qData.answers[i];
+
+            answerIcons[i].textContent = '';
+            answerIcons[i].style.display = 'none';
+        });
+
+        // Reset next button
+        nextBtn.classList.remove('active-9345');
+        nextBtn.setAttribute('aria-disabled', 'true');
+        nextBtnXp.style.display = 'none';
+
+        // Reset AI bubble
+        aiChatBubble.className = 'ai-chat-bubble-9345';
+        aiBubbleTitle.textContent = 'Cosmo is ready to help!';
+        aiStatusDot.style.background = 'var(--nb-green-9345)';
+        aiHintBtn.style.display = 'inline-flex';
+        aiHintBtn.textContent = '💡 Need a Hint?';
+        aiHintBtn.disabled = false;
+
+        var randomIdle = aiMessages.idle[Math.floor(Math.random() * aiMessages.idle.length)];
+        showAIMessage(randomIdle, false);
+    }
+
+    function showAIMessage(msg, isTyping) {
+        aiTyping.style.display = isTyping ? 'flex' : 'none';
+        aiMessage.style.display = 'flex';
+        aiMessage.style.flexDirection = 'column';
+        aiMessage.style.gap = '0.5rem';
+
+        if (isTyping) {
+            aiMessage.querySelector('#ai-message-text-9345').style.display = 'none';
+            aiTyping.style.display = 'flex';
+        } else {
+            aiTyping.style.display = 'none';
+            var textSpan = document.getElementById('ai-message-text-9345');
+            textSpan.style.display = 'block';
+            textSpan.innerHTML = msg;
+        }
+    }
+
+    function handleAnswer(selectedIndex) {
+        if (answered) return;
+        answered = true;
+        hintShown = false;
+
+        var qData = quizQuestions[currentQuestion];
+        var isCorrect = selectedIndex === qData.correct;
+
+        // Disable all cards
+        answerCards.forEach(function(card) {
+            card.classList.add('disabled-9345');
+            card.setAttribute('aria-disabled', 'true');
+        });
+
+        // Mark selected
+        var selectedCard = answerCards[selectedIndex];
+        if (isCorrect) {
+            selectedCard.classList.add('correct-9345');
+            answerIcons[selectedIndex].textContent = '✅';
+            answerIcons[selectedIndex].style.display = 'block';
+            score += qData.xp;
+            correctCount++;
+            scoreDisplay.textContent = score;
+            showXPToast('+' + qData.xp + ' XP! 🎉', '⭐');
+            spawnConfetti();
+
+            // AI response
+            setTimeout(function() {
+                aiChatBubble.className = 'ai-chat-bubble-9345 correct-state-9345';
+                aiBubbleTitle.textContent = '🎉 Cosmo says...';
+                aiStatusDot.style.background = 'var(--nb-green-9345)';
+                showAIMessage(qData.aiCorrect, true);
+                setTimeout(function() {
+                    showAIMessage(qData.aiCorrect, false);
+                    aiHintBtn.style.display = 'none';
+                }, 1000);
+            }, 300);
+
+        } else {
+            selectedCard.classList.add('wrong-9345');
+            answerIcons[selectedIndex].textContent = '❌';
+            answerIcons[selectedIndex].style.display = 'block';
+
+            // Reveal correct answer
+            var correctCard = answerCards[qData.correct];
+            correctCard.classList.remove('disabled-9345');
+            correctCard.classList.add('correct-answer-reveal-9345');
+            answerIcons[qData.correct].textContent = '✅';
+            answerIcons[qData.correct].style.display = 'block';
+
+            // AI response
+            setTimeout(function() {
+                aiChatBubble.className = 'ai-chat-bubble-9345 wrong-state-9345';
+                aiBubbleTitle.textContent = '💙 Cosmo says...';
+                aiStatusDot.style.background = '#ff4d4d';
+                showAIMessage(qData.aiWrong, true);
+                setTimeout(function() {
+                    showAIMessage(qData.aiWrong, false);
+                    aiHintBtn.style.display = 'none';
+                }, 1000);
+            }, 300);
+        }
+
+        // Enable Next button
+        setTimeout(function() {
+            nextBtn.classList.add('active-9345');
+            nextBtn.removeAttribute('aria-disabled');
+            nextBtnXp.style.display = 'inline-block';
+            nextBtnXp.textContent = '+' + qData.xp + ' XP';
+            if (!isCorrect) { nextBtnXp.style.display = 'none'; }
+        }, 600);
+    }
+
+    function showXPToast(msg, icon) {
+        xpToastMsg.textContent = msg;
+        xpToastIcon.textContent = icon;
+        xpToast.classList.add('show-9345');
+        setTimeout(function() {
+            xpToast.classList.remove('show-9345');
+        }, 2500);
+    }
+
+    function spawnConfetti() {
+        var colors = ['#ff914d', '#ffde59', '#ff85c0', '#b497ff', '#22c55e', '#38b6ff'];
+        var container = document.getElementById('component-container');
+        var rect = container.getBoundingClientRect();
+        for (var i = 0; i < 18; i++) {
+            (function(idx) {
+                setTimeout(function() {
+                    var p = document.createElement('div');
+                    p.className = 'confetti-particle-9345';
+                    p.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                    p.style.top = (rect.top + 80) + 'px';
+                    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    p.style.width = (8 + Math.random() * 8) + 'px';
+                    p.style.height = (8 + Math.random() * 8) + 'px';
+                    p.style.animationDuration = (0.8 + Math.random() * 0.6) + 's';
+                    p.style.animationDelay = (Math.random() * 0.3) + 's';
+                    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    document.body.appendChild(p);
+                    setTimeout(function() { if (p.parentNode) p.parentNode.removeChild(p); }, 1500);
+                }, idx * 40);
+            })(i);
+        }
+    }
+
+    function showResults() {
+        // Hide quiz content, show results
+        var mainContent = quizScreen.querySelectorAll('.quiz-topbar-9345, .quiz-main-9345, .ai-assistant-section-9345, .quiz-bottom-bar-9345');
+        mainContent.forEach(function(el) { el.style.display = 'none'; });
+        resultScreen.classList.add('show-9345');
+
+        var pct = Math.round(correctCount / quizQuestions.length * 100);
+        document.getElementById('result-score-big-9345').textContent = correctCount + '/' + quizQuestions.length;
+        document.getElementById('result-xp-9345').textContent = score;
+        document.getElementById('result-trophy-9345').textContent = pct >= 80 ? '🏆' : pct >= 60 ? '🥈' : '🌟';
+        document.getElementById('result-title-9345').textContent = pct >= 80 ? 'You Crushed It!' : pct >= 60 ? 'Great Effort!' : 'Keep Practising!';
+        document.getElementById('result-subtitle-9345').textContent = pct >= 80
+            ? 'Outstanding work, KiddoKing! Cosmo thinks you\'re a genius! 🚀'
+            : pct >= 60
+            ? 'Awesome job! Cosmo is proud of you! Keep going! 💪'
+            : 'Every mistake is a lesson! Cosmo believes you can do even better! 🌟';
+        spawnConfetti();
+        showXPToast('+' + score + ' Total XP! 🏆', '🏆');
+    }
+
+    function resetQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        correctCount = 0;
+        answered = false;
+
+        var mainContent = quizScreen.querySelectorAll('.quiz-topbar-9345, .quiz-main-9345, .ai-assistant-section-9345, .quiz-bottom-bar-9345');
+        mainContent.forEach(function(el) { el.style.display = ''; });
+        resultScreen.classList.remove('show-9345');
+        scoreDisplay.textContent = score;
+        loadQuestion(currentQuestion);
+    }
+
+    /* ─── Answer Card Clicks ─── */
+    answerCards.forEach(function(card, i) {
+        card.addEventListener('click', function() {
+            if (!answered) handleAnswer(i);
+        });
+        card.addEventListener('keydown', function(e) {
+            if ((e.key === 'Enter' || e.key === ' ') && !answered) {
+                e.preventDefault();
+                handleAnswer(i);
+            }
+        });
+    });
+
+    /* ─── Next Question Button ─── */
+    nextBtn.addEventListener('click', function() {
+        if (!nextBtn.classList.contains('active-9345')) return;
+        currentQuestion++;
+        if (currentQuestion >= quizQuestions.length) {
+            showResults();
+        } else {
+            loadQuestion(currentQuestion);
+            // Smooth scroll to top of quiz
+            var quizEl = document.getElementById('quiz-screen-9345');
+            if (quizEl) quizEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    /* ─── Hint Button ─── */
+    aiHintBtn.addEventListener('click', function() {
+        if (answered) return;
+        hintShown = true;
+        aiHintBtn.textContent = '✅ Hint Given!';
+        aiHintBtn.disabled = true;
+        aiHintBtn.style.opacity = '0.6';
+        var qData = quizQuestions[currentQuestion];
+        aiChatBubble.className = 'ai-chat-bubble-9345 hint-state-9345';
+        aiBubbleTitle.textContent = '💡 Cosmo\'s Hint...';
+        aiStatusDot.style.background = 'var(--nb-orange-9345)';
+        showAIMessage(qData.aiHint, true);
+        setTimeout(function() {
+            showAIMessage(qData.aiHint, false);
+        }, 900);
+    });
+
+    /* ─── AI Character Click (Extra encouragement) ─── */
+    var aiCharacter = document.getElementById('ai-character-9345');
+    var encouragements = [
+        "You're doing SO well! I believe in you! 🌟",
+        "Take a deep breath. You know this! 💪",
+        "Every explorer makes mistakes — that's how we learn! 🚀",
+        "You're braver than you think, smarter than you know! 🧠",
+        "I've seen you tackle harder problems! You've got this! 🔥"
+    ];
+    aiCharacter.addEventListener('click', function() {
+        if (answered) return;
+        var msg = encouragements[Math.floor(Math.random() * encouragements.length)];
+        aiChatBubble.className = 'ai-chat-bubble-9345';
+        aiBubbleTitle.textContent = '🤖 Cosmo cheers you on!';
+        showAIMessage(msg, true);
+        setTimeout(function() { showAIMessage(msg, false); }, 700);
+        // Bounce the character
+        aiCharacter.style.transform = 'scale(1.2) rotate(10deg)';
+        setTimeout(function() { aiCharacter.style.transform = ''; }, 300);
+    });
+
+    /* ─── Quit Button ─── */
+    quitBtn.addEventListener('click', function() {
+        var confirmQuit = confirm('Are you sure you want to quit the quiz? Your progress will be saved! 🚀');
+        if (confirmQuit) {
+            var dashboardHero = document.querySelector('.dashboard-hero-9345');
+            if (dashboardHero) dashboardHero.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+
+    /* ─── Result Buttons ─── */
+    document.getElementById('result-retry-btn-9345').addEventListener('click', resetQuiz);
+    document.getElementById('result-home-btn-9345').addEventListener('click', function() {
+        resetQuiz();
+        var dashboardHero = document.querySelector('.dashboard-hero-9345');
+        if (dashboardHero) dashboardHero.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ─── Initialise Quiz ─── */
+    loadQuestion(currentQuestion);
+
+    /* ─── XP Bar Animate ─── */
+    setTimeout(function() {
+        var xpFill = document.getElementById('xp-bar-fill-9345');
+        if (xpFill) xpFill.style.width = '72%';
+    }, 600);
+
+    /* ─── Lesson Progress Bars ─── */
+    var lessonProgressData = [
+        { id: 'lesson-prog-1-9345', width: '65%' },
+        { id: 'lesson-prog-2-9345', width: '0%' },
+        { id: 'lesson-prog-3-9345', width: '30%' },
+        { id: 'lesson-prog-4-9345', width: '0%' },
+        { id: 'lesson-prog-5-9345', width: '88%' },
+        { id: 'lesson-prog-6-9345', width: '0%' },
+    ];
+    setTimeout(function() {
+        lessonProgressData.forEach(function(item) {
+            var el = document.getElementById(item.id);
+            if (el) el.style.width = item.width;
+        });
+    }, 800);
+
+    /* ─── Scroll Arrows ─── */
+    var scrollContainer = document.getElementById('lessons-scroll-9345');
+    var scrollLeftBtn = document.getElementById('scroll-left-btn-9345');
+    var scrollRightBtn = document.getElementById('scroll-right-btn-9345');
+    if (scrollContainer && scrollLeftBtn && scrollRightBtn) {
+        scrollLeftBtn.addEventListener('click', function() { scrollContainer.scrollBy({ left: -270, behavior: 'smooth' }); });
+        scrollRightBtn.addEventListener('click', function() { scrollContainer.scrollBy({ left: 270, behavior: 'smooth' }); });
+    }
+
+    /* ─── Auth Modal ─── */
+    var currentMode = 'login';
+    var selectedRole = null;
+    var overlay = document.getElementById('auth-overlay-9345');
+    var closeBtn = document.getElementById('auth-close-9345');
+    var loginTab = document.getElementById('login-tab-9345');
+    var signupTab = document.getElementById('signup-tab-9345');
+    var submitBtn = document.getElementById('auth-submit-9345');
+    var signupFields = document.getElementById('signup-fields-9345');
+    var confirmPwWrap = document.getElementById('confirm-pw-wrap-9345');
+    var forgotWrap = document.getElementById('forgot-wrap-9345');
+    var switchText = document.getElementById('auth-switch-text-9345');
+    var switchLink = document.getElementById('auth-switch-link-9345');
+    var studentCard = document.getElementById('role-student-9345');
+    var parentCard = document.getElementById('role-parent-9345');
+    var pwInput = document.getElementById('auth-password-9345');
+    var pwToggle = document.getElementById('toggle-pw-9345');
+    var pwEyeIcon = document.getElementById('pw-eye-icon-9345');
+    var navLoginBtn = document.getElementById('nav-login-trigger-9345');
+    var heroCta = document.getElementById('hero-cta-9345');
+    var parentDashBtn = document.getElementById('parent-dashboard-btn-9345');
+    var userProfileBtn = document.getElementById('user-profile-btn-9345');
+
+    function openModal(mode) { setMode(mode || currentMode); overlay.classList.add('active-9345'); document.body.style.overflow = 'hidden'; }
+    function closeModal() { overlay.classList.remove('active-9345'); document.body.style.overflow = ''; }
+
+    function setMode(mode) {
+        currentMode = mode;
+        var isSignup = mode === 'signup';
+        loginTab.classList.toggle('active-9345', !isSignup);
+        signupTab.classList.toggle('active-9345', isSignup);
+        signupFields.classList.toggle('visible-9345', isSignup);
+        confirmPwWrap.classList.toggle('visible-9345', isSignup);
+        forgotWrap.style.display = isSignup ? 'none' : 'block';
+        if (isSignup) {
+            submitBtn.innerHTML = '<i class="fas fa-user-plus" style="margin-right:0.5rem;"></i><span id="auth-submit-label-9345">Create My Account!</span>';
+            switchText.innerHTML = 'Already have an account? <a id="auth-switch-link-9345">Log in here!</a>';
+        } else {
+            submitBtn.innerHTML = '<i class="fas fa-sign-in-alt" style="margin-right:0.5rem;"></i><span id="auth-submit-label-9345">Log In to Learn!</span>';
+            switchText.innerHTML = 'Don\'t have an account? <a id="auth-switch-link-9345">Sign up free!</a>';
+        }
+        var newLink = document.getElementById('auth-switch-link-9345');
+        if (newLink) newLink.addEventListener('click', function() { setMode(currentMode === 'login' ? 'signup' : 'login'); });
+    }
+
+    function selectRole(role) {
+        selectedRole = role;
+        studentCard.classList.toggle('selected-9345', role === 'student');
+        parentCard.classList.toggle('selected-9345', role === 'parent');
+        studentCard.setAttribute('aria-pressed', role === 'student');
+        parentCard.setAttribute('aria-pressed', role === 'parent');
+    }
+
+    pwToggle.addEventListener('click', function() {
+        var isPassword = pwInput.type === 'password';
+        pwInput.type = isPassword ? 'text' : 'password';
+        pwEyeIcon.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+    });
+
+    navLoginBtn.addEventListener('click', function() { openModal('login'); });
+    heroCta.addEventListener('click', function() { openModal('signup'); });
+    parentDashBtn.addEventListener('click', function() { openModal('login'); selectRole('parent'); });
+    userProfileBtn.addEventListener('click', function() { openModal('login'); });
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+    loginTab.addEventListener('click', function() { setMode('login'); });
+    signupTab.addEventListener('click', function() { setMode('signup'); });
+    studentCard.addEventListener('click', function() { selectRole('student'); });
+    parentCard.addEventListener('click', function() { selectRole('parent'); });
+    studentCard.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRole('student'); } });
+    parentCard.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRole('parent'); } });
+    switchLink.addEventListener('click', function() { setMode(currentMode === 'login' ? 'signup' : 'login'); });
+
+    submitBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var email = document.getElementById('auth-email-9345').value.trim();
+        var password = document.getElementById('auth-password-9345').value;
+        if (!selectedRole) { alert('Please select a role — Student or Parent!'); return; }
+        if (!email || !password) { alert('Please fill in all required fields!'); return; }
+        if (currentMode === 'signup') {
+            var confirm = document.getElementById('auth-confirm-9345').value;
+            if (password !== confirm) { alert('Passwords do not match. Try again!'); return; }
+            alert('Account created! Welcome to KiddoLogic, ' + (selectedRole === 'student' ? 'Scholar' : 'Parent') + '! 🎉');
+        } else {
+            alert('Logging in as ' + selectedRole + '... Welcome back! 🚀');
+        }
+        closeModal();
+    });
+
+    /* ─── View All Lessons ─── */
+    var viewAllBtn = document.getElementById('view-all-lessons-btn-9345');
+    if (viewAllBtn) viewAllBtn.addEventListener('click', function() { openModal('login'); });
+
+    /* ─── View Full Leaderboard ─── */
+    var viewAllLbBtn = document.getElementById('view-all-lb-btn-9345');
+    if (viewAllLbBtn) viewAllLbBtn.addEventListener('click', function() {
+        var lbSection = document.querySelector('.leaderboard-9345');
+        if (lbSection) lbSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ─── Quest Progress ─── */
+    var questProgressEl = document.getElementById('quest-progress-9345');
+    if (questProgressEl) setTimeout(function() { questProgressEl.style.width = '60%'; }, 500);
+
+    /* ─── Subject Cards Hover ─── */
+    var cards = document.querySelectorAll('.subject-card-9345');
+    cards.forEach(function(card) {
+        card.addEventListener('mouseenter', function() {
+            var colors = ['#ff85c0', '#38b6ff', '#22c55e', '#b497ff', '#ffde59'];
+            card.style.borderColor = colors[Math.floor(Math.random() * colors.length)];
+        });
+        card.addEventListener('mouseleave', function() { card.style.borderColor = 'var(--nb-black-9345)'; });
+    });
+
+    /* ─── Badge Hover ─── */
+    var badgeItems = document.querySelectorAll('.badge-item-9345');
+    badgeItems.forEach(function(badge) {
+        badge.addEventListener('click', function() {
+            var title = badge.getAttribute('title') || '';
+            if (title && !title.includes('Locked')) {
+                var icon = badge.querySelector('.badge-icon-9345');
+                if (icon) {
+                    icon.style.transform = 'scale(1.3) rotate(15deg)';
+                    setTimeout(function() { icon.style.transform = ''; }, 400);
+                }
+            }
+        });
+    });
+
+})();
+</script>
+
+

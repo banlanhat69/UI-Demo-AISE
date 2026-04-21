@@ -1,0 +1,674 @@
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KiddoLogic - Parent Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@300;500;700;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles/parent-dashboard.css">
+
+<div id="parent-dashboard-container-9345">
+
+    <!-- ─── TOP NAV ─── -->
+    <nav class="pd-nav-9345" role="navigation" aria-label="Parent Dashboard Navigation">
+        <div class="pd-nav-left-9345">
+            <a href="#" class="pd-logo-9345" aria-label="KiddoLogic Home">
+                <span class="pd-logo-badge-9345">KL</span>
+                KiddoLogic
+            </a>
+            <div class="pd-parent-chip-9345">
+                <i class="fas fa-shield-alt" style="color: var(--nb-blue-9345);"></i>
+                Parent Portal
+            </div>
+        </div>
+
+        <div class="pd-nav-right-9345">
+            <!-- Notification Bell -->
+            <div style="position: relative;">
+                <button class="pd-nav-icon-btn-9345" id="pd-notif-btn-9345" aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+                    <i class="fas fa-bell"></i>
+                    <span class="pd-notif-dot-9345" id="pd-notif-dot-9345"></span>
+                </button>
+                <div class="pd-notif-dropdown-9345" id="pd-notif-dropdown-9345" role="menu" aria-label="Notifications">
+                    <div class="pd-notif-header-9345">
+                        <span class="pd-notif-title-9345">Alerts</span>
+                        <span class="pd-notif-clear-9345" id="pd-notif-clear-9345" role="button" tabindex="0">Mark all read</span>
+                    </div>
+                    <div class="pd-notif-item-9345" role="menuitem">
+                        <div class="pd-notif-icon-9345" style="background: #fef3c7;">🏆</div>
+                        <div class="pd-notif-body-9345">
+                            <div class="pd-notif-msg-9345">Emma earned the <strong>Math Wizard</strong> badge!</div>
+                            <div class="pd-notif-time-9345">2 min ago</div>
+                        </div>
+                        <div class="pd-notif-unread-9345"></div>
+                    </div>
+                    <div class="pd-notif-item-9345" role="menuitem">
+                        <div class="pd-notif-icon-9345" style="background: #dcfce7;">📈</div>
+                        <div class="pd-notif-body-9345">
+                            <div class="pd-notif-msg-9345">Science score improved by <strong>+12%</strong> this week</div>
+                            <div class="pd-notif-time-9345">1 hr ago</div>
+                        </div>
+                        <div class="pd-notif-unread-9345"></div>
+                    </div>
+                    <div class="pd-notif-item-9345" role="menuitem">
+                        <div class="pd-notif-icon-9345" style="background: #fee2e2;">⏰</div>
+                        <div class="pd-notif-body-9345">
+                            <div class="pd-notif-msg-9345">Daily screen time limit <strong>80%</strong> reached</div>
+                            <div class="pd-notif-time-9345">3 hr ago</div>
+                        </div>
+                        <div class="pd-notif-unread-9345"></div>
+                    </div>
+                    <div class="pd-notif-item-9345" role="menuitem">
+                        <div class="pd-notif-icon-9345" style="background: #ede9fe;">🎯</div>
+                        <div class="pd-notif-body-9345">
+                            <div class="pd-notif-msg-9345">Weekly learning goal completed!</div>
+                            <div class="pd-notif-time-9345">Yesterday</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <button class="pd-nav-icon-btn-9345" id="pd-settings-btn-9345" aria-label="Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+
+            <!-- Profile -->
+            <div class="pd-dropdown-wrap-9345">
+                <button class="pd-profile-btn-9345" id="pd-profile-btn-9345" aria-label="Profile settings" aria-expanded="false" aria-haspopup="true">
+                    <div class="pd-profile-avatar-9345">P</div>
+                    <div class="pd-profile-info-9345">
+                        <div class="pd-profile-name-9345">Sarah M.</div>
+                        <div class="pd-profile-role-9345">Parent Account</div>
+                    </div>
+                    <i class="fas fa-chevron-down" style="font-size: 0.65rem; color: var(--nb-gray-400-9345); margin-left: 2px;"></i>
+                </button>
+                <div class="pd-menu-9345" id="pd-account-menu-9345" role="menu" aria-label="Account menu">
+                    <button class="pd-menu-item-9345" id="pd-logout-btn-9345" role="menuitem" type="button">
+                        <i class="fas fa-right-from-bracket"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <main class="pd-main-9345" id="pd-main-9345">
+
+        <!-- Page Header -->
+        <div class="pd-page-header-9345">
+            <div>
+                <h1 class="pd-page-title-9345">Progress Report</h1>
+                <p class="pd-page-sub-9345">Week of Jun 23 – Jun 29, 2025 &nbsp;·&nbsp; Updated 5 min ago</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <div class="pd-dropdown-wrap-9345">
+                    <button class="pd-child-selector-9345" id="pd-child-selector-9345" aria-label="Switch child profile" aria-expanded="false" aria-haspopup="true">
+                        <div class="pd-child-avatar-sm-9345">😎</div>
+                        <span>Emma K.</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.6rem; color: var(--nb-gray-400-9345);"></i>
+                    </button>
+                    <div class="pd-menu-9345 pd-child-menu-9345" id="pd-child-menu-9345" role="menu" aria-label="Kid profiles"></div>
+                </div>
+                <button class="pd-child-add-btn-9345" id="pd-add-kid-btn-9345" type="button" aria-label="Add kid account">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Kid</span>
+                </button>
+                <button class="pd-child-selector-9345" aria-label="Export report" style="background: var(--nb-gray-800-9345); color: white; border-color: var(--nb-gray-800-9345);">
+                    <i class="fas fa-download" style="font-size: 0.75rem;"></i>
+                    <span>Export</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Insight Banner -->
+        <div class="pd-insight-banner-9345">
+            <div class="pd-insight-icon-9345">🤖</div>
+            <div style="flex: 1;">
+                <div class="pd-insight-title-9345">AI Learning Insight</div>
+                <div class="pd-insight-text-9345">Emma is excelling in Math and Science this week (+18% average score). She's spending less time on Reading — consider enabling the <strong>Reading Focus Mode</strong> below to help balance her learning path.</div>
+                <div class="pd-insight-action-9345" id="pd-insight-action-9345">
+                    Apply suggestion <i class="fas fa-arrow-right" style="font-size: 0.65rem;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="pd-stats-row-9345" role="region" aria-label="Weekly summary stats">
+            <div class="pd-stat-card-9345">
+                <div class="pd-stat-card-accent-9345" style="background: var(--nb-blue-9345);"></div>
+                <div class="pd-stat-icon-9345" style="background: #eff6ff;">
+                    <i class="fas fa-clock" style="color: var(--nb-blue-9345);"></i>
+                </div>
+                <div>
+                    <div class="pd-stat-value-9345">4.2h</div>
+                    <div class="pd-stat-label-9345">Time This Week</div>
+                </div>
+                <span class="pd-stat-change-9345 up-9345"><i class="fas fa-arrow-up" style="font-size:0.6rem;"></i> +22%</span>
+            </div>
+            <div class="pd-stat-card-9345">
+                <div class="pd-stat-card-accent-9345" style="background: var(--nb-green-9345);"></div>
+                <div class="pd-stat-icon-9345" style="background: #f0fdf4;">
+                    <i class="fas fa-star" style="color: var(--nb-green-9345);"></i>
+                </div>
+                <div>
+                    <div class="pd-stat-value-9345">84%</div>
+                    <div class="pd-stat-label-9345">Avg Score</div>
+                </div>
+                <span class="pd-stat-change-9345 up-9345"><i class="fas fa-arrow-up" style="font-size:0.6rem;"></i> +8%</span>
+            </div>
+            <div class="pd-stat-card-9345">
+                <div class="pd-stat-card-accent-9345" style="background: var(--nb-orange-9345);"></div>
+                <div class="pd-stat-icon-9345" style="background: #fff7ed;">
+                    <i class="fas fa-fire" style="color: var(--nb-orange-9345);"></i>
+                </div>
+                <div>
+                    <div class="pd-stat-value-9345">24</div>
+                    <div class="pd-stat-label-9345">Day Streak</div>
+                </div>
+                <span class="pd-stat-change-9345 neutral-9345"><i class="fas fa-minus" style="font-size:0.6rem;"></i> Steady</span>
+            </div>
+            <div class="pd-stat-card-9345">
+                <div class="pd-stat-card-accent-9345" style="background: var(--nb-purple-9345);"></div>
+                <div class="pd-stat-icon-9345" style="background: #faf5ff;">
+                    <i class="fas fa-book-open" style="color: var(--nb-purple-9345);"></i>
+                </div>
+                <div>
+                    <div class="pd-stat-value-9345">18</div>
+                    <div class="pd-stat-label-9345">Lessons Done</div>
+                </div>
+                <span class="pd-stat-change-9345 up-9345"><i class="fas fa-arrow-up" style="font-size:0.6rem;"></i> +5</span>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="pd-charts-grid-9345">
+
+            <!-- Time Spent Chart -->
+            <div class="pd-chart-wrap-9345">
+                <div class="pd-chart-header-9345">
+                    <div>
+                        <div class="pd-chart-title-9345">Time Spent Learning</div>
+                        <div class="pd-chart-sub-9345">Daily minutes — this week</div>
+                    </div>
+                    <div class="pd-tab-pills-9345" role="group" aria-label="Time chart period">
+                        <button class="pd-tab-pill-9345 active-9345" data-chart="time" data-period="week">Week</button>
+                        <button class="pd-tab-pill-9345" data-chart="time" data-period="month">Month</button>
+                    </div>
+                </div>
+                <div class="pd-chart-canvas-wrap-9345">
+                    <canvas id="pd-time-chart-9345" aria-label="Time spent learning chart" width="607" height="390" style="display: block; box-sizing: border-box; height: 260px; width: 405px;"></canvas>
+                </div>
+            </div>
+
+            <!-- Test Scores Chart -->
+            <div class="pd-chart-wrap-9345">
+                <div class="pd-chart-header-9345">
+                    <div>
+                        <div class="pd-chart-title-9345">Test Scores</div>
+                        <div class="pd-chart-sub-9345">Score % per quiz completed</div>
+                    </div>
+                    <div class="pd-chart-legend-9345">
+                        <div class="pd-legend-item-9345">
+                            <div class="pd-legend-dot-9345" style="background: var(--nb-green-9345);"></div>
+                            Pass (≥70%)
+                        </div>
+                        <div class="pd-legend-item-9345">
+                            <div class="pd-legend-dot-9345" style="background: var(--nb-orange-9345);"></div>
+                            Needs work
+                        </div>
+                    </div>
+                </div>
+                <div class="pd-chart-canvas-wrap-9345">
+                    <canvas id="pd-score-chart-9345" aria-label="Test scores chart" width="607" height="390" style="display: block; box-sizing: border-box; height: 260px; width: 405px;"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Subject Score Breakdown -->
+        <div class="pd-section-card-9345">
+            <div class="pd-section-header-9345">
+                <div class="pd-section-title-9345">
+                    <div class="pd-section-icon-9345" style="background: #faf5ff;">
+                        <i class="fas fa-chart-pie" style="color: var(--nb-purple-9345);"></i>
+                    </div>
+                    Score Breakdown by Subject
+                </div>
+                <span style="font-size: 0.72rem; font-weight: 600; color: var(--nb-gray-400-9345);">Last 30 quizzes</span>
+            </div>
+            <div class="pd-subject-scores-9345">
+                <div class="pd-score-row-9345">
+                    <div class="pd-score-subject-9345">
+                        <div class="pd-score-subject-icon-9345" style="background: #fff7ed;"><i class="fas fa-calculator" style="color: var(--nb-orange-9345);"></i></div>
+                        <span class="pd-score-subject-name-9345">Math</span>
+                    </div>
+                    <div class="pd-score-bar-wrap-9345">
+                        <div class="pd-score-track-9345">
+                            <div class="pd-score-fill-9345" id="score-math-9345" style="width: 91%; background: var(--nb-orange-9345);"></div>
+                        </div>
+                    </div>
+                    <div class="pd-score-pct-9345">91%</div>
+                </div>
+                <div class="pd-score-row-9345">
+                    <div class="pd-score-subject-9345">
+                        <div class="pd-score-subject-icon-9345" style="background: #f0fdf4;"><i class="fas fa-flask" style="color: var(--nb-green-9345);"></i></div>
+                        <span class="pd-score-subject-name-9345">Science</span>
+                    </div>
+                    <div class="pd-score-bar-wrap-9345">
+                        <div class="pd-score-track-9345">
+                            <div class="pd-score-fill-9345" id="score-sci-9345" style="width: 87%; background: var(--nb-green-9345);"></div>
+                        </div>
+                    </div>
+                    <div class="pd-score-pct-9345">87%</div>
+                </div>
+                <div class="pd-score-row-9345">
+                    <div class="pd-score-subject-9345">
+                        <div class="pd-score-subject-icon-9345" style="background: #eff6ff;"><i class="fas fa-book-open" style="color: var(--nb-blue-9345);"></i></div>
+                        <span class="pd-score-subject-name-9345">Reading</span>
+                    </div>
+                    <div class="pd-score-bar-wrap-9345">
+                        <div class="pd-score-track-9345">
+                            <div class="pd-score-fill-9345" id="score-read-9345" style="width: 74%; background: var(--nb-blue-9345);"></div>
+                        </div>
+                    </div>
+                    <div class="pd-score-pct-9345">74%</div>
+                </div>
+                <div class="pd-score-row-9345">
+                    <div class="pd-score-subject-9345">
+                        <div class="pd-score-subject-icon-9345" style="background: #faf5ff;"><i class="fas fa-globe" style="color: var(--nb-purple-9345);"></i></div>
+                        <span class="pd-score-subject-name-9345">Geography</span>
+                    </div>
+                    <div class="pd-score-bar-wrap-9345">
+                        <div class="pd-score-track-9345">
+                            <div class="pd-score-fill-9345" id="score-geo-9345" style="width: 82%; background: var(--nb-purple-9345);"></div>
+                        </div>
+                    </div>
+                    <div class="pd-score-pct-9345">82%</div>
+                </div>
+                <div class="pd-score-row-9345">
+                    <div class="pd-score-subject-9345">
+                        <div class="pd-score-subject-icon-9345" style="background: #fdf4ff;"><i class="fas fa-palette" style="color: var(--nb-pink-9345);"></i></div>
+                        <span class="pd-score-subject-name-9345">Art</span>
+                    </div>
+                    <div class="pd-score-bar-wrap-9345">
+                        <div class="pd-score-track-9345">
+                            <div class="pd-score-fill-9345" id="score-art-9345" style="width: 78%; background: var(--nb-pink-9345);"></div>
+                        </div>
+                    </div>
+                    <div class="pd-score-pct-9345">78%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Adjust Learning Path -->
+        <div class="pd-section-card-9345" id="pd-adjust-section-9345">
+            <div class="pd-section-header-9345">
+                <div class="pd-section-title-9345">
+                    <div class="pd-section-icon-9345" style="background: #fff7ed;">
+                        <i class="fas fa-sliders-h" style="color: var(--nb-orange-9345);"></i>
+                    </div>
+                    Adjust Learning Path
+                </div>
+                <span style="font-size: 0.72rem; font-weight: 600; color: var(--nb-gray-400-9345); background: var(--nb-gray-100-9345); padding: 0.3rem 0.75rem; border-radius: 20px;">AI-Assisted</span>
+            </div>
+
+            <div class="pd-adjust-grid-9345">
+
+                <!-- Difficulty Level -->
+                <div class="pd-adjust-card-9345">
+                    <div class="pd-adjust-card-header-9345">
+                        <div>
+                            <div class="pd-adjust-label-9345">
+                                <i class="fas fa-tachometer-alt" style="color: var(--nb-blue-9345);"></i>
+                                Overall Difficulty
+                            </div>
+                            <div class="pd-adjust-sub-9345">Affects all subjects</div>
+                        </div>
+                        <span class="pd-slider-value-9345" id="pd-diff-val-9345">Medium</span>
+                    </div>
+                    <div class="pd-slider-wrap-9345">
+                        <div class="pd-slider-labels-9345">
+                            <span class="pd-slider-label-9345">Easy</span>
+                            <span class="pd-slider-label-9345">Medium</span>
+                            <span class="pd-slider-label-9345">Hard</span>
+                        </div>
+                        <input type="range" class="pd-slider-9345" id="pd-diff-slider-9345" min="1" max="5" value="3" aria-label="Overall difficulty level" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3" style="background: linear-gradient(to right, var(--nb-blue-9345) 50.0%, #e2e8f0 50.0%); color: var(--nb-blue-9345);">
+                    </div>
+                </div>
+
+                <!-- Lesson Pace -->
+                <div class="pd-adjust-card-9345">
+                    <div class="pd-adjust-card-header-9345">
+                        <div>
+                            <div class="pd-adjust-label-9345">
+                                <i class="fas fa-running" style="color: var(--nb-green-9345);"></i>
+                                Lesson Pace
+                            </div>
+                            <div class="pd-adjust-sub-9345">Questions per session</div>
+                        </div>
+                        <span class="pd-slider-value-9345" id="pd-pace-val-9345">10</span>
+                    </div>
+                    <div class="pd-slider-wrap-9345">
+                        <div class="pd-slider-labels-9345">
+                            <span class="pd-slider-label-9345">5 q</span>
+                            <span class="pd-slider-label-9345">10 q</span>
+                            <span class="pd-slider-label-9345">20 q</span>
+                        </div>
+                        <input type="range" class="pd-slider-9345" id="pd-pace-slider-9345" min="5" max="20" value="10" step="5" aria-label="Questions per session" aria-valuemin="5" aria-valuemax="20" aria-valuenow="10" style="background: linear-gradient(to right, var(--nb-green-9345) 33.3%, #e2e8f0 33.3%); color: var(--nb-green-9345);">
+                    </div>
+                </div>
+
+                <!-- Screen Time -->
+                <div class="pd-adjust-card-9345">
+                    <div class="pd-adjust-card-header-9345">
+                        <div>
+                            <div class="pd-adjust-label-9345">
+                                <i class="fas fa-clock" style="color: var(--nb-orange-9345);"></i>
+                                Daily Time Limit
+                            </div>
+                            <div class="pd-adjust-sub-9345">Max. minutes per day</div>
+                        </div>
+                        <span class="pd-slider-value-9345" id="pd-time-val-9345">60m</span>
+                    </div>
+                    <div class="pd-slider-wrap-9345">
+                        <div class="pd-slider-labels-9345">
+                            <span class="pd-slider-label-9345">15m</span>
+                            <span class="pd-slider-label-9345">60m</span>
+                            <span class="pd-slider-label-9345">2h</span>
+                        </div>
+                        <input type="range" class="pd-slider-9345" id="pd-time-slider-9345" min="15" max="120" value="60" step="15" aria-label="Daily screen time limit" aria-valuemin="15" aria-valuemax="120" aria-valuenow="60" style="background: linear-gradient(to right, var(--nb-orange-9345) 42.9%, #e2e8f0 42.9%); color: var(--nb-orange-9345);">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Topic Toggles -->
+            <div style="margin-top: 1.5rem;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--nb-gray-800-9345); margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-tags" style="color: var(--nb-purple-9345);"></i>
+                    Active Topics
+                    <span style="font-size: 0.68rem; font-weight: 600; color: var(--nb-gray-400-9345);">Tap to enable / disable</span>
+                </div>
+                <div class="pd-topic-grid-9345" id="pd-topics-9345">
+                    <div class="pd-topic-chip-9345 active-9345" data-topic="math" style="background: #fff7ed; color: var(--nb-orange-9345);">📐 Math</div>
+                    <div class="pd-topic-chip-9345 active-9345" data-topic="science" style="background: #f0fdf4; color: #16a34a;">🔬 Science</div>
+                    <div class="pd-topic-chip-9345 active-9345" data-topic="reading" style="background: #eff6ff; color: var(--nb-blue-9345);">📖 Reading</div>
+                    <div class="pd-topic-chip-9345 active-9345" data-topic="geography" style="background: #faf5ff; color: #7c3aed;">🌍 Geography</div>
+                    <div class="pd-topic-chip-9345 active-9345" data-topic="art" style="background: #fdf4ff; color: #c026d3;">🎨 Art</div>
+                    <div class="pd-topic-chip-9345" data-topic="coding" style="background: #f0fdf4; color: var(--nb-green-9345);">💻 Coding</div>
+                    <div class="pd-topic-chip-9345" data-topic="music" style="background: #fff7ed; color: var(--nb-orange-9345);">🎵 Music</div>
+                    <div class="pd-topic-chip-9345" data-topic="history" style="background: #fffbeb; color: #d97706;">📜 History</div>
+                </div>
+            </div>
+
+            <!-- Feature Toggles -->
+            <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.875rem;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--nb-gray-800-9345); margin-bottom: 0.1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-toggle-on" style="color: var(--nb-blue-9345);"></i>
+                    Feature Settings
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; background: var(--nb-gray-100-9345); border-radius: var(--nb-radius-sm-9345);">
+                        <div>
+                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--nb-gray-800-9345);">AI Hint System</div>
+                            <div style="font-size: 0.7rem; font-weight: 600; color: var(--nb-gray-400-9345);">Allow Cosmo to give hints during quizzes</div>
+                        </div>
+                        <label class="pd-toggle-9345" aria-label="Toggle AI Hint System">
+                            <input type="checkbox" checked="" id="toggle-hints-9345">
+                            <span class="pd-toggle-slider-9345"></span>
+                        </label>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; background: var(--nb-gray-100-9345); border-radius: var(--nb-radius-sm-9345);">
+                        <div>
+                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--nb-gray-800-9345);">Reading Focus Mode</div>
+                            <div style="font-size: 0.7rem; font-weight: 600; color: var(--nb-gray-400-9345);">Prioritise reading lessons in the daily path</div>
+                        </div>
+                        <label class="pd-toggle-9345" aria-label="Toggle Reading Focus Mode">
+                            <input type="checkbox" id="toggle-reading-9345">
+                            <span class="pd-toggle-slider-9345"></span>
+                        </label>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; background: var(--nb-gray-100-9345); border-radius: var(--nb-radius-sm-9345);">
+                        <div>
+                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--nb-gray-800-9345);">Adaptive Difficulty</div>
+                            <div style="font-size: 0.7rem; font-weight: 600; color: var(--nb-gray-400-9345);">AI auto-adjusts difficulty based on performance</div>
+                        </div>
+                        <label class="pd-toggle-9345" aria-label="Toggle Adaptive Difficulty">
+                            <input type="checkbox" checked="" id="toggle-adaptive-9345">
+                            <span class="pd-toggle-slider-9345"></span>
+                        </label>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; background: var(--nb-gray-100-9345); border-radius: var(--nb-radius-sm-9345);">
+                        <div>
+                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--nb-gray-800-9345);">Weekly Progress Email</div>
+                            <div style="font-size: 0.7rem; font-weight: 600; color: var(--nb-gray-400-9345);">Receive a summary report every Sunday</div>
+                        </div>
+                        <label class="pd-toggle-9345" aria-label="Toggle Weekly Progress Email">
+                            <input type="checkbox" checked="" id="toggle-email-9345">
+                            <span class="pd-toggle-slider-9345"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div style="margin-top: 1.75rem;">
+                <button class="pd-save-btn-9345" id="pd-save-btn-9345" aria-label="Save learning path settings">
+                    <i class="fas fa-check-circle"></i>
+                    Save Learning Path
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Lessons Timeline -->
+        <div class="pd-section-card-9345">
+            <div class="pd-section-header-9345">
+                <div class="pd-section-title-9345">
+                    <div class="pd-section-icon-9345" style="background: #f0fdf4;">
+                        <i class="fas fa-history" style="color: var(--nb-green-9345);"></i>
+                    </div>
+                    Recently Completed Lessons
+                </div>
+                <div class="pd-tab-pills-9345">
+                    <button class="pd-tab-pill-9345 active-9345" data-timeline="all">All</button>
+                    <button class="pd-tab-pill-9345" data-timeline="today">Today</button>
+                    <button class="pd-tab-pill-9345" data-timeline="week">This Week</button>
+                </div>
+            </div>
+
+            <div class="pd-timeline-9345" id="pd-timeline-9345">
+
+                <div class="pd-timeline-item-9345">
+                    <div class="pd-timeline-left-9345">
+                        <div class="pd-timeline-dot-9345" style="background: linear-gradient(135deg, #ff914d, #ffde59);">📐</div>
+                        <div class="pd-timeline-line-9345"></div>
+                    </div>
+                    <div class="pd-timeline-content-9345">
+                        <div class="pd-timeline-meta-9345">
+                            <div class="pd-timeline-lesson-9345">Fractions Made Fun!</div>
+                            <div class="pd-timeline-time-9345">Today, 2:34 PM</div>
+                        </div>
+                        <div class="pd-timeline-subject-9345">📐 Math · Video Lesson</div>
+                        <div class="pd-timeline-stats-9345">
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-clock"></i> 8 min</span>
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-question-circle"></i> 10 / 10 answered</span>
+                            <span class="pd-timeline-score-badge-9345" style="background: #dcfce7; color: #16a34a;">
+                                <i class="fas fa-check-circle" style="margin-right: 0.3rem;"></i> 95%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pd-timeline-item-9345">
+                    <div class="pd-timeline-left-9345">
+                        <div class="pd-timeline-dot-9345" style="background: linear-gradient(135deg, #22c55e, #38b6ff);">🔬</div>
+                        <div class="pd-timeline-line-9345"></div>
+                    </div>
+                    <div class="pd-timeline-content-9345">
+                        <div class="pd-timeline-meta-9345">
+                            <div class="pd-timeline-lesson-9345">Solar System Quiz Blast</div>
+                            <div class="pd-timeline-time-9345">Today, 1:10 PM</div>
+                        </div>
+                        <div class="pd-timeline-subject-9345">🔬 Science · Quiz</div>
+                        <div class="pd-timeline-stats-9345">
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-clock"></i> 10 min</span>
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-question-circle"></i> 8 / 10 correct</span>
+                            <span class="pd-timeline-score-badge-9345" style="background: #dcfce7; color: #16a34a;">
+                                <i class="fas fa-check-circle" style="margin-right: 0.3rem;"></i> 80%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pd-timeline-item-9345">
+                    <div class="pd-timeline-left-9345">
+                        <div class="pd-timeline-dot-9345" style="background: linear-gradient(135deg, #38b6ff, #b497ff);">📖</div>
+                        <div class="pd-timeline-line-9345"></div>
+                    </div>
+                    <div class="pd-timeline-content-9345">
+                        <div class="pd-timeline-meta-9345">
+                            <div class="pd-timeline-lesson-9345">Sight Words: Level 3</div>
+                            <div class="pd-timeline-time-9345">Today, 10:22 AM</div>
+                        </div>
+                        <div class="pd-timeline-subject-9345">📖 Reading · Flashcard</div>
+                        <div class="pd-timeline-stats-9345">
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-clock"></i> 5 min</span>
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-question-circle"></i> 7 / 10 correct</span>
+                            <span class="pd-timeline-score-badge-9345" style="background: #fef3c7; color: #d97706;">
+                                <i class="fas fa-exclamation-circle" style="margin-right: 0.3rem;"></i> 70%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pd-timeline-item-9345">
+                    <div class="pd-timeline-left-9345">
+                        <div class="pd-timeline-dot-9345" style="background: linear-gradient(135deg, #ff914d, #ffde59);">📐</div>
+                        <div class="pd-timeline-line-9345"></div>
+                    </div>
+                    <div class="pd-timeline-content-9345">
+                        <div class="pd-timeline-meta-9345">
+                            <div class="pd-timeline-lesson-9345">Times Tables Turbo</div>
+                            <div class="pd-timeline-time-9345">Yesterday, 4:15 PM</div>
+                        </div>
+                        <div class="pd-timeline-subject-9345">📐 Math · Flashcard</div>
+                        <div class="pd-timeline-stats-9345">
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-clock"></i> 6 min</span>
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-question-circle"></i> 9 / 10 correct</span>
+                            <span class="pd-timeline-score-badge-9345" style="background: #dcfce7; color: #16a34a;">
+                                <i class="fas fa-check-circle" style="margin-right: 0.3rem;"></i> 90%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pd-timeline-item-9345">
+                    <div class="pd-timeline-left-9345">
+                        <div class="pd-timeline-dot-9345" style="background: linear-gradient(135deg, #ff85c0, #b497ff);">🌍</div>
+                        <div class="pd-timeline-line-9345"></div>
+                    </div>
+                    <div class="pd-timeline-content-9345">
+                        <div class="pd-timeline-meta-9345">
+                            <div class="pd-timeline-lesson-9345">World Capitals Challenge</div>
+                            <div class="pd-timeline-time-9345">Yesterday, 2:40 PM</div>
+                        </div>
+                        <div class="pd-timeline-subject-9345">🌍 Geography · Quiz</div>
+                        <div class="pd-timeline-stats-9345">
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-clock"></i> 7 min</span>
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-question-circle"></i> 8 / 10 correct</span>
+                            <span class="pd-timeline-score-badge-9345" style="background: #dcfce7; color: #16a34a;">
+                                <i class="fas fa-check-circle" style="margin-right: 0.3rem;"></i> 83%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pd-timeline-item-9345">
+                    <div class="pd-timeline-left-9345">
+                        <div class="pd-timeline-dot-9345" style="background: linear-gradient(135deg, #b497ff, #ff85c0);">🎨</div>
+                        <div class="pd-timeline-line-9345"></div>
+                    </div>
+                    <div class="pd-timeline-content-9345">
+                        <div class="pd-timeline-meta-9345">
+                            <div class="pd-timeline-lesson-9345">Drawing with Shapes</div>
+                            <div class="pd-timeline-time-9345">Jun 27, 11:00 AM</div>
+                        </div>
+                        <div class="pd-timeline-subject-9345">🎨 Art · Video Lesson</div>
+                        <div class="pd-timeline-stats-9345">
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-clock"></i> 12 min</span>
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-question-circle"></i> 5 / 6 correct</span>
+                            <span class="pd-timeline-score-badge-9345" style="background: #dcfce7; color: #16a34a;">
+                                <i class="fas fa-check-circle" style="margin-right: 0.3rem;"></i> 78%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pd-timeline-item-9345">
+                    <div class="pd-timeline-left-9345">
+                        <div class="pd-timeline-dot-9345" style="background: linear-gradient(135deg, #22c55e, #38b6ff);">🔬</div>
+                        <div class="pd-timeline-line-9345"></div>
+                    </div>
+                    <div class="pd-timeline-content-9345">
+                        <div class="pd-timeline-meta-9345">
+                            <div class="pd-timeline-lesson-9345">What Do Plants Need?</div>
+                            <div class="pd-timeline-time-9345">Jun 26, 3:22 PM</div>
+                        </div>
+                        <div class="pd-timeline-subject-9345">🔬 Science · Quiz</div>
+                        <div class="pd-timeline-stats-9345">
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-clock"></i> 9 min</span>
+                            <span class="pd-timeline-stat-9345"><i class="fas fa-question-circle"></i> 6 / 8 correct</span>
+                            <span class="pd-timeline-score-badge-9345" style="background: #fee2e2; color: #dc2626;">
+                                <i class="fas fa-times-circle" style="margin-right: 0.3rem;"></i> 65%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Save Toast -->
+<div class="pd-save-toast-9345" id="pd-save-toast-9345" role="status" aria-live="polite">
+    <i class="fas fa-check-circle" style="color: var(--nb-green-9345);"></i>
+    Learning path saved successfully!
+</div>
+
+<!-- Add Kid Modal -->
+<div class="pd-modal-overlay-9345" id="pd-add-kid-modal-9345" role="dialog" aria-modal="true" aria-labelledby="pd-add-kid-title-9345">
+    <div class="pd-modal-card-9345">
+        <div class="pd-modal-header-9345">
+            <h3 class="pd-modal-title-9345" id="pd-add-kid-title-9345">Create Kid Account</h3>
+            <button class="pd-modal-close-9345" id="pd-add-kid-close-9345" type="button" aria-label="Close add kid form">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form id="pd-add-kid-form-9345" class="pd-modal-form-9345">
+            <label class="pd-modal-label-9345" for="pd-kid-username-9345">Username</label>
+            <input class="pd-modal-input-9345" id="pd-kid-username-9345" type="text" maxlength="24" required>
+
+            <label class="pd-modal-label-9345" for="pd-kid-pin-9345">PIN</label>
+            <input class="pd-modal-input-9345" id="pd-kid-pin-9345" type="password" inputmode="numeric" maxlength="6" required>
+
+            <label class="pd-modal-label-9345" for="pd-kid-pin-confirm-9345">Confirm PIN</label>
+            <input class="pd-modal-input-9345" id="pd-kid-pin-confirm-9345" type="password" inputmode="numeric" maxlength="6" required>
+
+            <p class="pd-modal-error-9345" id="pd-add-kid-error-9345" role="status" aria-live="polite"></p>
+
+            <div class="pd-modal-actions-9345">
+                <button class="pd-modal-btn-9345 pd-modal-btn-secondary-9345" id="pd-add-kid-cancel-9345" type="button">Cancel</button>
+                <button class="pd-modal-btn-9345 pd-modal-btn-primary-9345" type="submit">Create Kid</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="scripts/parent-dashboard.js" defer></script>

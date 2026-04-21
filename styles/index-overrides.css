@@ -1,0 +1,26 @@
+:root {
+    --nb-border-9345: 5px solid #0e0e0e;
+    --nb-shadow-9345: 10px 10px 0px #0e0e0e;
+    --nb-shadow-hover-9345: 6px 6px 0px #0e0e0e;
+}
+
+/* Keep auth modal exactly like original prototype */
+.auth-overlay-9345 {
+    --nb-border-9345: 4px solid #0e0e0e;
+    --nb-shadow-9345: 8px 8px 0px #0e0e0e;
+    --nb-shadow-hover-9345: 4px 4px 0px #0e0e0e;
+}
+
+/* Improve lesson arrows spacing from cards */
+.lessons-scroll-container-9345 {
+    padding-left: 2.75rem;
+    padding-right: 2.75rem;
+}
+
+.scroll-arrow-left-9345 {
+    left: 0.35rem;
+}
+
+.scroll-arrow-right-9345 {
+    right: 0.35rem;
+}

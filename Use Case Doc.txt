@@ -1,0 +1,469 @@
+﻿TÀI LIỆU ĐẶC TẢ CHI TIẾT USE CASE 
+Dự án: Melon App
+Phiên bản: v1.2
+
+
+1. GIỚI THIỆU TỔNG QUAN (INTRODUCTION) 
+Tài liệu Đặc tả Use Case (Use Case Specification) này mô tả chi tiết các tương tác giữa người dùng và hệ thống Melon App. Tài liệu phục vụ làm cơ sở kỹ thuật cốt lõi cho đội ngũ Lập trình viên (Backend/Frontend) trong việc xây dựng luồng dữ liệu, và đội ngũ Kiểm thử (QA) trong việc thiết kế các kịch bản kiểm thử (Test Cases). Hệ thống tuân thủ kiến trúc Modular Monolith và quy trình tích hợp AI an toàn.
+Lưu ý: Tài liệu này tập trung đặc tả các luồng tương tác của người dùng cuối (Phụ huynh và Trẻ em). Các Use Case liên quan đến phân hệ Quản trị viên nội bộ (Admin) như Quản lý nội dung học tĩnh, Quản lý tài khoản và Giám sát chi phí AI System sẽ được quy định ở một tài liệu đặc tả riêng.
+2. DANH SÁCH TÁC NHÂN (ACTORS DEFINITION) 
+Trước khi đi vào chi tiết, dưới đây là định nghĩa về các Tác nhân (Actors) tham gia vào hệ thống:
+* Phụ huynh (Parent): Người dùng có quyền cao nhất (Master Account), chịu trách nhiệm tạo hồ sơ, cấu hình giới hạn thời gian và theo dõi tiến độ của trẻ.
+* Trẻ em (Student): Người dùng cuối (End-user) thao tác trên Sub-profile thông qua giao diện Kid-centric để học tập và tương tác với AI.
+* Hệ thống AI (AI Gateway): Tác nhân bên ngoài (External System) đại diện cho các dịch vụ LLM (Groq/OpenAI), Text-to-Speech và Image Generation.
+* Bộ lọc an toàn (Safety Filter): Module kiểm duyệt nội bộ chạy ngầm, chịu trách nhiệm rà soát mọi dữ liệu AI trả về để đảm bảo tuân thủ tiêu chuẩn an toàn cho trẻ em.
+* Firebase Auth: Dịch vụ xác thực danh tính bên thứ ba (Third-party IDP).
+* Hệ thống (System / Cron Job): Các tiến trình chạy ngầm của Melon App chịu trách nhiệm tính điểm, lưu tiến độ và gửi báo cáo tự động.
+
+
+3. MA TRẬN PHÂN RÃ VÀ TRUY VẾT (TRACEABILITY MATRIX)
+Nhóm Module
+	ID
+	Tên Use Case
+	Ánh xạ FR
+	Auth & User
+	UC-01.1
+	Đăng ký tài khoản Phụ huynh
+	FR1
+	
+
+	UC-01.2
+	Đăng nhập hệ thống (Email/Password)
+	FR1
+	
+
+	UC-01.3
+	Khôi phục mật khẩu (Forgot Password)
+	FR1
+	
+
+	UC-01.4
+	Đăng xuất hệ thống (Logout)
+	FR1
+	
+
+	UC-02.1
+	Tạo Sub-profile cho trẻ
+	FR1
+	
+
+	UC-02.2
+	Cập nhật/Xóa Sub-profile
+	FR1
+	
+
+	UC-02.3
+	Đăng nhập Sub-profile (Kid Login)
+	FR1
+	Lesson System
+	UC-03.1
+	Xem Bản đồ lộ trình học tập
+	FR2
+	
+
+	UC-03.2
+	Học bài qua Video/Flashcard tĩnh
+	FR2
+	
+
+	UC-03.3
+	Lưu tiến độ học tập (Save state)
+	FR2
+	
+
+	UC-03.4
+	Đọc đề bài bằng giọng nói (TTS)
+	FR5
+	AI & Security
+	UC-04.1
+	Tải tài liệu PDF làm nguồn (RAG)
+	FR3
+	
+
+	UC-04.2
+	Sinh Quiz trắc nghiệm từ AI
+	FR3
+	
+
+	UC-04.3
+	Sinh Truyện/Bài đọc từ AI
+	FR3
+	
+
+	UC-04.4
+	Sinh hình ảnh minh họa
+	FR3
+	
+
+	UC-04.5
+	AI cung cấp gợi ý (Hint) khi làm sai
+	FR5
+	
+
+	UC-05.1
+	Kiểm duyệt nội dung (Safety Filter)
+	NFR6
+	Gamification
+	UC-06.1
+	Tích lũy Melon Points và XP
+	FR6
+	
+
+	UC-06.2
+	Tính toán chuỗi ngày học (Streak)
+	FR6
+	
+
+	UC-06.3
+	Nhận Huy hiệu (Badges)
+	FR6
+	
+
+	UC-06.4
+	Xem Bảng xếp hạng
+	FR6
+	
+
+	UC-06.5
+	Quy đổi phần thưởng ảo
+	FR6
+	Parent Control
+	UC-07.1
+	Xem Dashboard Tổng quan
+	FR4
+	
+
+	UC-07.2
+	Thiết lập giới hạn thời gian (Screen Time)
+	FR5
+	
+
+	UC-07.3
+	Cấu hình ép buộc lộ trình/Độ khó
+	FR5
+	
+
+	UC-07.4
+	Hệ thống gửi báo cáo Email tự động
+	FR4
+	4. CHI TIẾT USE CASES
+NHÓM 1: AUTH & USER MANAGEMENT (MODULE: AUTH/USER)
+UC-01.1: Đăng ký tài khoản Phụ huynh
+* Actor: Phụ huynh, Firebase Auth.
+* Description: Phụ huynh khởi tạo tài khoản Master (quản trị viên) mới trên hệ thống.
+* Pre-conditions: Thiết bị được kết nối mạng, người dùng đang ở màn hình Đăng ký.
+* Post-conditions: Tài khoản mới được tạo, thông tin được đồng bộ vào Database và hệ thống tự động đăng nhập.
+* Basic Flow:
+1. Người dùng chọn chức năng "Đăng ký".
+2. Người dùng nhập các thông tin yêu cầu: Họ tên, Email, Mật khẩu và Xác nhận mật khẩu.
+3. Frontend kiểm tra định dạng dữ liệu (validation) và gửi yêu cầu đến Firebase Auth.
+4. Firebase Auth tạo tài khoản và trả về User ID (UID).
+5. Backend tiếp nhận UID, khởi tạo bản ghi mới trong bảng users (PostgreSQL) với quyền Master.
+6. Hệ thống khởi tạo phiên làm việc (Session) và điều hướng đến màn hình tạo Sub-profile.
+* Alternative Flow: Người dùng có thể chọn đăng ký nhanh thông qua Social Login (Google/Apple ID).
+* Exception Flow: Email đã tồn tại: Hệ thống hiển thị thông báo "Email này đã được đăng ký" và gợi ý Đăng nhập. Mật khẩu yếu: Hệ thống chặn gửi form và yêu cầu "Mật khẩu phải từ 8 ký tự, bao gồm chữ và số".
+UC-01.2: Đăng nhập hệ thống (Email/Password)
+* Actor: Phụ huynh, Firebase Auth.
+* Description: Xác thực danh tính của phụ huynh để truy cập vào quyền quản trị hệ thống.
+* Pre-conditions: Người dùng đã có tài khoản trên hệ thống.
+* Post-conditions: Sinh ra Access Token (JWT), lưu tại LocalStorage/SecureStore và điều hướng người dùng.
+* Basic Flow:
+1. Người dùng nhập Email và Mật khẩu trên màn hình Đăng nhập.
+2. Frontend gửi yêu cầu xác thực sang Firebase Auth.
+3. Firebase Auth kiểm tra và trả về JWT kèm UID.
+4. Backend đối chiếu UID với cơ sở dữ liệu users.
+5. Hệ thống xác thực thành công và điều hướng người dùng tới màn hình Chọn Profile.
+* Exception Flow: Sai thông tin: Firebase báo lỗi, hệ thống hiển thị "Email hoặc mật khẩu không chính xác". Nhập sai nhiều lần: Nếu sai quá 5 lần, hệ thống tạm khóa chức năng đăng nhập trong 15 phút.
+UC-01.3: Khôi phục mật khẩu (Forgot Password)
+* Actor: Phụ huynh, Firebase Auth.
+* Description: Cho phép phụ huynh đặt lại mật khẩu khi bị quên thông qua Email.
+* Pre-conditions: Người dùng không đăng nhập được và chọn "Quên mật khẩu".
+* Post-conditions: Mật khẩu mới được cập nhật trên hệ thống Firebase Auth.
+* Basic Flow:
+1. Người dùng nhập địa chỉ Email đã đăng ký.
+2. Hệ thống kiểm tra sự tồn tại của Email trong cơ sở dữ liệu.
+3. Firebase Auth gửi một Email chứa đường link đặt lại mật khẩu (Reset link).
+4. Người dùng bấm vào link trong Email và nhập Mật khẩu mới.
+5. Hệ thống cập nhật mật khẩu và thông báo thành công.
+* Exception Flow: Email không tồn tại: Hệ thống báo "Không tìm thấy tài khoản liên kết với Email này".
+UC-01.4: Đăng xuất hệ thống (Logout)
+* Actor: Phụ huynh, Trẻ em.
+* Description: Chấm dứt phiên làm việc hiện tại một cách an toàn.
+* Pre-conditions: Người dùng đang trong trạng thái đăng nhập.
+* Post-conditions: Session bị hủy, Token bị xóa khỏi thiết bị, hệ thống quay về màn hình Đăng nhập.
+* Basic Flow:
+1. Người dùng chọn chức năng "Đăng xuất" trong phần Cài đặt.
+2. Frontend gửi yêu cầu hủy Token (Revoke Token) lên Firebase Auth.
+3. Xóa dữ liệu JWT và Cache người dùng tại LocalStorage/SecureStore.
+4. Điều hướng ứng dụng về màn hình Splash Screen / Login.
+* Exception Flow: Không có (Nếu mất mạng, Frontend vẫn tự động xóa LocalStorage và ép văng ra ngoài).
+UC-02.1: Tạo Sub-profile cho trẻ
+* Actor: Phụ huynh.
+* Description: Thiết lập không gian học tập và thông tin cá nhân hóa riêng biệt cho từng trẻ.
+* Pre-conditions: Phụ huynh đã đăng nhập thành công vào tài khoản Master.
+* Post-conditions: Sub-profile mới hiển thị trên màn hình quản lý, dữ liệu lưu vào DB.
+* Basic Flow:
+1. Phụ huynh chọn chức năng "Thêm hồ sơ mới" (Add Child Profile).
+2. Phụ huynh nhập các thông tin: Tên, Ngày sinh, Giới tính, và bộ Sở thích (Metadata: Khủng long, Robot, Công chúa...).
+3. Phụ huynh thiết lập mã PIN 4 số (hoặc thẻ hình ảnh) để bảo mật Sub-profile.
+4. Backend lưu thông tin vào bảng profiles gắn với parent_id.
+5. Backend khởi tạo các bản ghi rỗng tương ứng trong bảng progress và rewards.
+6. Hệ thống hiển thị thông báo thành công và cập nhật danh sách Profile.
+* Exception Flow: Đạt giới hạn: Nếu tài khoản đã tạo tối đa số lượng hồ sơ (ví dụ: 5 profiles), hệ thống vô hiệu hóa nút "Thêm hồ sơ mới" và hiện cảnh báo.
+UC-02.2: Cập nhật/Xóa Sub-profile
+* Actor: Phụ huynh.
+* Description: Chỉnh sửa metadata (đặc biệt là thay đổi sở thích để AI cập nhật nội dung) hoặc xóa hồ sơ.
+* Pre-conditions: Phụ huynh truy cập vào phần Quản lý hồ sơ trong Dashboard.
+* Post-conditions: Thông tin hồ sơ được cập nhật mới hoặc bị xóa hoàn toàn khỏi hệ thống.
+* Basic Flow:
+1. Phụ huynh chọn một Sub-profile cụ thể.
+2. Hệ thống hiển thị form thông tin chi tiết.
+3. Phụ huynh thay đổi Sở thích (Ví dụ: Đổi từ Robot sang Vũ trụ) và bấm Lưu.
+4. Hệ thống cập nhật bảng profiles và thông báo thành công.
+* Alternative Flow (Xóa hồ sơ): Phụ huynh chọn "Xóa", hệ thống yêu cầu nhập lại mật khẩu Master để xác nhận. Sau khi xác nhận, toàn bộ dữ liệu (progress, rewards) của trẻ đó bị xóa vĩnh viễn (Hard delete/Soft delete tùy logic).
+* Exception Flow: Lỗi kết nối CSDL: Nếu hệ thống không thể xóa hoặc cập nhật hồ sơ do gián đoạn mạng, hiển thị thông báo "Thao tác thất bại, vui lòng thử lại sau" và giữ nguyên trạng thái dữ liệu cũ.
+UC-02.3: Đăng nhập Sub-profile (Kid Login)
+* Actor: Trẻ em.
+* Description: Phương thức đăng nhập tối giản, thân thiện để trẻ em truy cập vào đúng lộ trình học của mình.
+* Pre-conditions: Ứng dụng đang ở màn hình Chọn Profile (Profile Selection).
+* Post-conditions: Hệ thống chuyển sang giao diện học tập (Kid-centric UI) với dữ liệu cá nhân hóa của trẻ đó.
+* Basic Flow:
+1. Trẻ em chạm vào Avatar cá nhân của mình trên màn hình.
+2. Hệ thống hiển thị màn hình xác thực bằng mã PIN (bàn phím số lớn) hoặc xác thực bằng hình ảnh.
+3. Trẻ em nhập mã xác thực.
+4. Hệ thống đối chiếu mã xác thực với dữ liệu của Sub-profile.
+5. Xác thực thành công, hệ thống load Lesson Map của riêng trẻ.
+* Exception Flow: Sai mã xác thực: Hệ thống lắc nhẹ màn hình (Animation) và phát âm thanh "Bíp", yêu cầu trẻ nhập lại mà không khóa tài khoản khắt khe như tài khoản người lớn.
+* Alternative Flow (Đổi mã PIN): Nếu trẻ quên mã đăng nhập, Phụ huynh truy cập hồ sơ của trẻ, chọn "Cấp lại mã PIN" và thiết lập mã mới mà không cần nhập lại mã cũ của trẻ.
+NHÓM 2: LESSON SYSTEM (MODULE: LESSON)
+UC-03.1: Xem Bản đồ lộ trình học tập (Lesson Map)
+* Actor: Trẻ em.
+* Description: Hiển thị lộ trình học tập dưới dạng trực quan, giúp trẻ biết mình đang ở đâu và cần học gì tiếp theo.
+* Pre-conditions: Trẻ đã đăng nhập vào Sub-profile thành công.
+* Post-conditions: Hệ thống hiển thị bản đồ với trạng thái chính xác của từng bài học.
+* Basic Flow:
+1. Sau khi đăng nhập, hệ thống tự động điều hướng trẻ đến màn hình Lesson Map.
+2. Frontend gửi yêu cầu lấy lộ trình học tập (Learning Path) kèm theo profile_id.
+3. Backend truy vấn bảng progress và lessons để xác định trạng thái của từng bài học (Locked, Unlocked, Completed).
+4. Hệ thống render bản đồ dưới dạng các hòn đảo hoặc vùng đất tương ứng với các chương (Chapters).
+5. Trẻ có thể cuộn bản đồ để xem các bài học trước đó hoặc các bài học sắp tới.
+* Alternative Flow: Nếu trẻ vừa hoàn thành một bài học, hệ thống sẽ thực hiện animation mở khóa (Unlock) bài học tiếp theo ngay trên bản đồ.
+* Exception Flow: Lỗi tải dữ liệu: Nếu không lấy được lộ trình từ server, hệ thống hiển thị thông báo "Đang gặp sự cố kết nối" và cung cấp nút "Thử lại".
+UC-03.2: Học bài qua Video/Flashcard tĩnh
+* Actor: Trẻ em.
+* Description: Trẻ em truy cập và tương tác với các nội dung học tập truyền thống (không phải AI sinh ra).
+* Pre-conditions: Trẻ đang ở màn hình Lesson Map và chọn một bài học đã được mở khóa.
+* Post-conditions: Trẻ hoàn thành nội dung và sẵn sàng chuyển sang phần thực hành/kiểm tra.
+* Basic Flow:
+1. Trẻ chạm vào biểu tượng bài học trên bản đồ.
+2. Hệ thống tải tài nguyên đa phương tiện (Video bài giảng hoặc bộ thẻ Flashcards) từ server.
+3. Trẻ xem video hoặc vuốt (swipe) để chuyển đổi giữa các thẻ Flashcard.
+4. Hệ thống ghi nhận hành vi tương tác để đảm bảo trẻ đã xem hết nội dung.
+5. Khi kết thúc nội dung tĩnh, nút "Tiếp tục" hoặc "Làm bài tập" sẽ xuất hiện.
+* Exception Flow: Resource không tồn tại: Nếu file video hoặc ảnh bị lỗi, hệ thống hiển thị thông báo "Bài học này đang được bảo trì" và quay lại màn hình bản đồ.
+UC-03.3: Lưu tiến độ học tập (Save state)
+* Actor: Trẻ em, Hệ thống (System).
+* Description: Tự động ghi lại vị trí học tập của trẻ để có thể tiếp tục vào lần sau mà không phải học lại từ đầu.
+* Pre-conditions: Trẻ đang tham gia một phiên học (UC-03.2 hoặc UC-04.2).
+* Post-conditions: Dữ liệu tiến độ được cập nhật vào PostgreSQL.
+* Basic Flow:
+1. Trong khi trẻ học, cứ mỗi 30 giây (hoặc khi chuyển slide), Frontend gửi một tín hiệu (Heartbeat/Save point) về Backend.
+2. Tín hiệu bao gồm: profile_id, lesson_id, current_position (timestamp video hoặc index flashcard).
+3. Backend cập nhật thông tin vào bảng progress.
+4. Khi trẻ thoát ứng dụng đột ngột, dữ liệu gần nhất đã được lưu an toàn.
+* Exception Flow: Mất kết nối mạng: Frontend lưu tạm tiến độ vào LocalStorage và sẽ tự động đồng bộ (Sync) lại với server ngay khi có mạng trở lại.
+UC-03.4: Đọc đề bài bằng giọng nói (TTS Service)
+* Actor: Hệ thống AI (TTS Engine).
+* Description: Hỗ trợ trẻ em chưa thạo đọc chữ bằng cách đọc to các yêu cầu, đề bài hoặc nội dung bài học.
+* Pre-conditions: Trẻ đang ở trong màn hình bài học hoặc Quiz.
+* Post-conditions: Âm thanh được phát ra rõ ràng qua loa thiết bị.
+* Basic Flow:
+1. Hệ thống hiển thị văn bản đề bài trên màn hình.
+2. Trẻ bấm vào biểu tượng "Loa" (hoặc hệ thống tự động kích hoạt nếu cài đặt mặc định).
+3. Frontend gửi chuỗi văn bản (Text) đến AI Gateway.
+4. AI Gateway gọi dịch vụ Text-to-Speech (như Google TTS hoặc OpenAI TTS) để chuyển đổi.
+5. Hệ thống nhận về file âm thanh (Audio stream) và phát trực tiếp cho trẻ nghe.
+* Alternative Flow: Phụ huynh có thể tùy chỉnh tốc độ đọc (nhanh/chậm) và giọng đọc (Nam/Nữ) trong phần Cấu hình Profile.
+* Exception Flow: Lỗi dịch vụ AI: Nếu dịch vụ TTS không phản hồi, hệ thống sẽ không hiển thị icon loa để tránh trải nghiệm người dùng bị lỗi.
+NHÓM 3: AI & SECURITY (MODULE: AI/SECURITY)
+UC-04.1: Tải tài liệu PDF làm nguồn (RAG Pipeline)
+* Actor: Phụ huynh.
+* Description: Phụ huynh cung cấp tài liệu bên ngoài (ví dụ: sách giáo khoa, bài tập về nhà) để AI học theo và cá nhân hóa sâu hơn.
+* Pre-conditions: Phụ huynh đang ở trang quản lý học liệu và thiết bị có kết nối mạng.
+* Post-conditions: Nội dung tài liệu được vector hóa, lưu trữ thành công và sẵn sàng để AI truy vấn.
+* Basic Flow:
+1. Phụ huynh chọn chức năng tải lên tài liệu và chọn file định dạng PDF (dung lượng tối đa 5MB).
+2. Frontend gửi file lên Backend.
+3. Backend thực hiện quá trình bóc tách văn bản (OCR/Text Extraction).
+4. Hệ thống thực hiện chia nhỏ nội dung (Chunking) và tạo Vector Embeddings.
+5. Backend lưu các vectors này vào cơ sở dữ liệu Vector Database (Pinecone) được gắn với ID của Profile tương ứng.
+6. Hệ thống hiển thị thông báo "Tài liệu đã được xử lý thành công".
+* Exception Flow: File vượt quá dung lượng hoặc sai định dạng: Hệ thống từ chối tải lên và hiển thị cảnh báo. File bị mã hóa/hỏng: Backend không thể bóc tách text, hệ thống báo "Tài liệu không thể đọc được, vui lòng thử file khác".
+UC-04.2: Sinh Quiz trắc nghiệm từ AI
+* Actor: Hệ thống AI (LLM).
+* Description: Tự động tạo ra các câu hỏi trắc nghiệm dựa trên chủ đề bài học, độ khó hiện tại và sở thích riêng của trẻ.
+* Pre-conditions: Luồng học tập cần một bài tập mới (được kích hoạt từ UC-03.2 hoặc khi trẻ yêu cầu thêm bài tập).
+* Post-conditions: Bộ câu hỏi trắc nghiệm được tạo ra và hiển thị lên màn hình.
+* Basic Flow:
+1. Backend tổng hợp thông tin ngữ cảnh (Context) bao gồm: Chủ đề, Sở thích của trẻ, Độ khó và dữ liệu RAG (nếu có).
+2. Backend bọc thông tin vào Prompt và gửi đến AI Gateway.
+3. AI Gateway gọi API của LLM (Groq/OpenAI) để sinh nội dung dưới định dạng JSON cấu trúc sẵn.
+4. Backend nhận kết quả và chuyển dữ liệu qua module UC-05.1 để kiểm duyệt an toàn.
+5. Sau khi kiểm duyệt an toàn, dữ liệu được gửi về Frontend để render thành các thẻ câu hỏi trắc nghiệm.
+* Exception Flow: AI Timeout (>5 giây): Để không làm gián đoạn việc học, hệ thống tự động truy xuất kho câu hỏi tĩnh dự phòng (Fallback content) từ PostgreSQL. AI trả về sai định dạng: Backend tự động gọi lại (Retry) API tối đa 2 lần trước khi chuyển sang dùng dữ liệu dự phòng.
+UC-04.3: Sinh Truyện/Bài đọc từ AI
+* Actor: Hệ thống AI (LLM).
+* Description: AI sáng tác một câu chuyện ngắn hoặc đoạn văn đọc hiểu có lồng ghép kiến thức, được cá nhân hóa theo metadata của trẻ.
+* Pre-conditions: Trẻ chọn phần học "Đọc truyện" hoặc hệ thống cần cung cấp lý thuyết qua hình thức kể chuyện.
+* Post-conditions: Nội dung truyện được hiển thị an toàn trên giao diện.
+* Basic Flow:
+1. Hệ thống thu thập Metadata (Sở thích, Tên trẻ, Độ tuổi) để tạo Prompt sáng tác.
+2. Backend gửi Prompt tới AI Gateway.
+3. AI Gateway trả về nội dung câu chuyện (Text).
+4. Hệ thống gọi module UC-05.1 để kiểm duyệt nội dung.
+5. Dữ liệu hợp lệ được trả về Frontend để hiển thị cho trẻ đọc (có thể kết hợp UC-03.4 để đọc thành tiếng).
+* Exception Flow: Tương tự UC-04.2 (Xử lý Timeout hoặc lỗi định dạng bằng nội dung tĩnh).
+UC-04.4: Sinh hình ảnh minh họa
+* Actor: Hệ thống AI (Image Generation).
+* Description: AI tạo hình ảnh minh họa cho câu chuyện hoặc tạo hình ảnh phần thưởng dựa trên bối cảnh bài học.
+* Pre-conditions: Đang trong luồng sinh truyện (UC-04.3) hoặc hệ thống đang tạo phần thưởng cá nhân hóa.
+* Post-conditions: Hình ảnh được tạo, lưu vào storage và hiển thị trên ứng dụng.
+* Basic Flow:
+1. Hệ thống sinh ra một prompt miêu tả hình ảnh bằng tiếng Anh dựa trên ngữ cảnh bài học.
+2. Gửi prompt tới API sinh ảnh (ví dụ: DALL-E).
+3. Hệ thống nhận URL hình ảnh trả về.
+4. Đưa hình ảnh qua công cụ Safety Filter phân tích.
+5. Hình ảnh an toàn được tải lên Frontend hiển thị cho trẻ.
+* Exception Flow: Lỗi API sinh ảnh: Hệ thống sử dụng một hình ảnh tĩnh mặc định (Placeholder image) phù hợp với chủ đề để thay thế.
+UC-04.5: AI cung cấp gợi ý (Hint) khi làm sai
+* Actor: Hệ thống AI.
+* Description: Cung cấp lời giải thích nhẹ nhàng hoặc gợi ý từng bước khi trẻ làm sai bài tập, mang tính khích lệ thay vì chỉ thông báo "Sai rồi".
+* Pre-conditions: Trẻ chọn sai đáp án trong bài Quiz.
+* Post-conditions: Lời gợi ý được hiển thị trên giao diện.
+* Basic Flow:
+1. Hệ thống ghi nhận đáp án sai của trẻ.
+2. Backend gửi yêu cầu gợi ý kèm câu hỏi và đáp án sai tới AI Gateway.
+3. AI sinh ra một câu gợi ý ngắn gọn, mang tính hướng dẫn.
+4. Hệ thống kiểm duyệt nội dung (UC-05.1).
+5. Frontend hiển thị gợi ý (có thể phát âm thanh TTS để trẻ chú ý).
+* Exception Flow: AI Timeout: Nếu API không thể sinh gợi ý sau 3 giây, hệ thống hiển thị gợi ý tĩnh mặc định: "Con hãy thử đọc kỹ lại đề bài một lần nữa nhé!" để không làm gián đoạn trải nghiệm của trẻ.
+UC-05.1: Kiểm duyệt nội dung (Safety Filter)
+* Actor: Safety Filter (System).
+* Description: Màng lọc bảo mật cao nhất (P0), đảm bảo không có bất kỳ nội dung nhạy cảm, bạo lực hay từ ngữ không phù hợp nào tiếp cận được trẻ em.
+* Pre-conditions: Nhận được dữ liệu thô trả về từ AI Gateway (Text hoặc Image).
+* Post-conditions: Nội dung được gắn cờ hợp lệ (Safe) hoặc bị hủy bỏ (Unsafe).
+* Basic Flow:
+1. Module Safety Filter tiếp nhận dữ liệu.
+2. Đối với Text: Thuật toán quét và đối chiếu nội dung với danh sách từ khóa cấm (Blacklist) đồng thời chạy qua mô hình phân loại nội dung (Profanity model).
+3. Đối với Image: Sử dụng AI Vision để phân tích ngữ cảnh hình ảnh.
+4. Nếu không phát hiện dấu hiệu nguy hiểm, hệ thống đánh giá tổng thể và gắn cờ "Safe".
+5. Trả kết quả an toàn về cho luồng gọi chính để tiếp tục.
+* Exception Flow: Nội dung chứa yếu tố nhạy cảm: Hệ thống gắn cờ "Unsafe", lập tức drop (hủy) gói dữ liệu này, ghi log cảnh báo vào hệ thống quản trị và gửi tín hiệu yêu cầu AI sinh lại nội dung hoàn toàn mới với tham số ngẫu nhiên khác.
+NHÓM 4: GAMIFICATION (MODULE: REWARD)
+UC-06.1: Tích lũy Melon Points và XP
+* Actor: Hệ thống (System), Trẻ em.
+* Description: Tự động tính toán và cộng điểm thưởng sau khi trẻ hoàn thành bài học hoặc bài kiểm tra.
+* Pre-conditions: Trẻ vừa kết thúc một hoạt động học tập (UC-03.2 hoặc UC-04.2).
+* Post-conditions: Số dư điểm Melon Points và thanh kinh nghiệm (XP) của trẻ được cập nhật.
+* Basic Flow:
+1. Module Reward nhận dữ liệu kết quả từ Lesson Module (bao gồm: lesson_id, độ chính xác, độ khó).
+2. Hệ thống áp dụng công thức: Points = (Độ khó x 10) + (Độ chính xác x 5).
+3. Hệ thống cộng dồn điểm vào trường melon_points và total_xp trong bảng rewards (PostgreSQL).
+4. Frontend hiển thị hiệu ứng cộng điểm (bắn pháo hoa hoặc bay xu) để phản hồi trực quan cho trẻ.
+* Exception Flow: Lỗi đồng bộ DB: Nếu không thể lưu điểm vào PostgreSQL, hệ thống lưu tạm (cache) ở LocalStorage và sẽ retry ở lần học tiếp theo.
+UC-06.2: Tính toán chuỗi ngày học liên tiếp (Streak)
+* Actor: Hệ thống (System).
+* Description: Theo dõi mức độ chuyên cần để khuyến khích trẻ duy trì thói quen học tập hàng ngày.
+* Pre-conditions: Trẻ hoàn thành bài học đầu tiên trong ngày.
+* Post-conditions: Chỉ số Streak tăng lên hoặc bị reset.
+* Basic Flow:
+1. Hệ thống kiểm tra cột last_lesson_date của trẻ.
+2. Nếu last_lesson_date là ngày hôm qua: Hệ thống tăng streak_count thêm 1.
+3. Nếu last_lesson_date cũ hơn 1 ngày: Hệ thống reset streak_count về 1.
+4. Hệ thống cập nhật ngày học mới nhất vào Database.
+* Alternative Flow: Nếu trẻ có "Vật phẩm bảo vệ chuỗi" (Streak Shield), hệ thống sẽ không reset về 1 dù bỏ lỡ một ngày.
+* Exception Flow: Không có.
+UC-06.3: Nhận Huy hiệu (Badges)
+* Actor: Trẻ em, Hệ thống.
+* Description: Cấp các chứng nhận ảo khi trẻ đạt được những cột mốc quan trọng (Milestones).
+* Pre-conditions: Một sự kiện học tập vừa kết thúc.
+* Post-conditions: Huy hiệu mới xuất hiện trong bộ sưu tập của trẻ.
+* Basic Flow:
+1. Hệ thống kiểm tra điều kiện nhận huy hiệu (Ví dụ: "Thợ săn kiến thức" - hoàn thành 10 bài học AI; "Siêu chuyên cần" - đạt Streak 7 ngày).
+2. Nếu thỏa mãn, hệ thống thêm ID huy hiệu vào danh sách earned_badges.
+3. Frontend hiển thị pop-up chúc mừng kèm hình ảnh huy hiệu sinh động.
+* Exception Flow: Không có.
+UC-06.4: Xem Bảng xếp hạng (Leaderboard)
+* Actor: Trẻ em.
+* Description: Hiển thị vị trí của trẻ so với bạn bè hoặc cộng đồng dựa trên điểm chuyên cần.
+* Pre-conditions: Trẻ truy cập vào mục "Cúp vinh danh".
+* Post-conditions: Hệ thống hiển thị danh sách xếp hạng thời gian thực.
+* Basic Flow:
+1. Frontend gửi yêu cầu lấy bảng xếp hạng.
+2. Backend truy vấn dữ liệu từ Redis Sorted Set (để đảm bảo tốc độ phản hồi < 100ms).
+3. Hệ thống trả về Top 10 người dẫn đầu và vị trí hiện tại của chính trẻ.
+4. Trẻ em xem được thứ hạng của mình để có thêm động lực thi đua.
+* Exception Flow: Redis Timeout: Nếu Redis không phản hồi, hệ thống ẩn khu vực bảng xếp hạng và hiện thông báo "Đang cập nhật dữ liệu".
+UC-06.5: Quy đổi phần thưởng ảo (Redeem Virtual Rewards)
+* Actor: Trẻ em.
+* Description: Cho phép trẻ sử dụng điểm Melon Points đã tích lũy để mở khóa các Avatar, khung viền hoặc thú cưng ảo.
+* Pre-conditions: Trẻ đang ở giao diện chính và có số dư Melon Points > 0.
+* Post-conditions: Số dư điểm bị trừ, vật phẩm mới được thêm vào tủ đồ của trẻ và lưu xuống Database.
+* Basic Flow:
+1. Trẻ truy cập mục "Cửa hàng".
+2. Hệ thống hiển thị danh sách vật phẩm kèm giá trị (Ví dụ: Avatar Phi hành gia - 500 điểm).
+3. Trẻ chọn mua một vật phẩm.
+4. Hệ thống kiểm tra số dư (melon_points >= giá vật phẩm).
+5. Trừ điểm, mở khóa vật phẩm và hiển thị hiệu ứng chúc mừng.
+* Exception Flow: Không đủ điểm: Hệ thống làm mờ nút Mua và hiện thông báo động viên: "Con hãy làm thêm 2 bài tập nữa để đủ điểm đổi món quà này nhé!".
+NHÓM 5: PARENT CONTROL (MODULE: PROGRESS)
+UC-07.1: Xem Dashboard Tổng quan
+* Actor: Phụ huynh.
+* Description: Cung cấp số liệu thống kê trực quan về hành trình học tập của con.
+* Pre-conditions: Phụ huynh đã đăng nhập và chọn một Sub-profile để xem báo cáo.
+* Post-conditions: Các biểu đồ và số liệu được hiển thị đầy đủ.
+* Basic Flow:
+1. Phụ huynh chọn mục "Báo cáo tiến độ".
+2. Hệ thống truy vấn bảng progress và rewards.
+3. Hệ thống tính toán các chỉ số: Tỷ lệ hoàn thành lộ trình (%), Tổng thời gian học, Độ chính xác trung bình.
+4. Hệ thống render dữ liệu thành các biểu đồ cột và biểu đồ tròn.
+* Alternative Flow: Phụ huynh chọn lọc dữ liệu theo khoảng thời gian: "Tuần này", "Tháng này" hoặc "Toàn thời gian".
+* Exception Flow: Không có dữ liệu: Nếu trẻ chưa học bài nào, hệ thống hiển thị màn hình trống (Empty state) với câu mời "Hãy bắt đầu bài học đầu tiên nhé.".
+UC-07.2: Thiết lập giới hạn thời gian (Screen Time)
+* Actor: Phụ huynh.
+* Description: Quản lý thời gian sử dụng ứng dụng để bảo vệ sức khỏe của trẻ.
+* Pre-conditions: Phụ huynh đang ở trang Cấu hình hồ sơ.
+* Post-conditions: Trạng thái khóa màn hình được kích hoạt hoặc giải phóng tùy theo thời gian đếm ngược.
+* Basic Flow:
+1. Phụ huynh nhập số phút tối đa trẻ được phép học mỗi ngày (Ví dụ: 30 phút).
+2. Hệ thống lưu tham số time_limit vào hồ sơ của trẻ.
+3. Trong phiên học của trẻ, hệ thống đếm ngược thời gian hoạt động.
+4. Khi hết giờ, hệ thống hiển thị màn hình khóa yêu cầu nghỉ ngơi.
+* Exception Flow: Trẻ muốn học tiếp phải mang thiết bị đến cho phụ huynh nhập mật khẩu Master để gia hạn thêm giờ.
+UC-07.3: Cấu hình ép buộc lộ trình/Độ khó
+* Actor: Phụ huynh.
+* Description: Can thiệp vào luồng AI để tập trung vào những kỹ năng trẻ còn yếu.
+* Pre-conditions: Phụ huynh xem báo cáo và thấy trẻ yếu ở một kỹ năng cụ thể (Ví dụ: Phép nhân).
+* Post-conditions: Trọng số (weight) của chủ đề được cập nhật thành công vào Database.
+* Basic Flow:
+1. Phụ huynh chọn "Ưu tiên chủ đề" trong phần cài đặt.
+2. Hệ thống cập nhật trọng số (Weight) của chủ đề đó trong DB.
+3. Lần tới khi UC-04.2 (Sinh Quiz) hoạt động, AI sẽ dựa trên trọng số này để tạo ra nhiều câu hỏi về Phép nhân hơn.
+* Exception Flow: Nếu hệ thống AI Gateway không phản hồi với trọng số mới, áp dụng thuật toán Random để chọn bài tập thay thế.
+UC-07.4: Hệ thống gửi báo cáo Email tự động
+* Actor: Hệ thống (Cron Job).
+* Description: Tự động gửi bản tóm tắt thành tích học tập vào hòm thư của phụ huynh.
+* Pre-conditions: Đến thời điểm định kỳ (Ví dụ: 8:00 sáng Thứ Hai hàng tuần).
+* Post-conditions: Email được đẩy vào hàng đợi (Queue) và gửi đi.
+* Basic Flow:
+1. Hệ thống quét toàn bộ danh sách phụ huynh có bật tính năng nhận email.
+2. Tổng hợp dữ liệu học tập trong 7 ngày gần nhất của các Sub-profile liên kết.
+3. Sử dụng template email chuyên nghiệp để trình bày các cột mốc con đã đạt được.
+4. Hệ thống gửi email thông qua dịch vụ Mail Server.
+* Exception Flow: Lỗi Mail Server (SMTP Server Down): Hệ thống tự động lưu lại danh sách chưa gửi và thực hiện Retry sau 1 giờ.
+5. QUY TẮC NGHIỆP VỤ VÀ TUÂN THỦ BẢO MẬT (BUSINESS & COMPLIANCE RULES)
+Để đảm bảo an toàn tuyệt đối cho người dùng nhỏ tuổi, toàn bộ các Use Case trên phải tuân thủ nghiêm ngặt các quy tắc sau:
+BR-01 (Tuân thủ COPPA - Children's Online Privacy Protection Act): Hệ thống tuyệt đối không thu thập các dữ liệu định danh cá nhân nhạy cảm (Tên thật đầy đủ, Địa chỉ nhà, Số điện thoại) của trẻ em. Thông tin Sub-profile chỉ sử dụng Biệt danh (Nickname) và Tháng/Năm sinh.
+BR-02 (Data Privacy & Encryption): Mọi mật khẩu và mã PIN phải được băm (Hash) bằng thuật toán bcrypt. Dữ liệu hội thoại và sở thích của trẻ gửi lên AI Gateway (OpenAI/Groq) phải được ẩn danh hóa (Anonymized) - loại bỏ mọi thông tin PII trước khi đưa vào Prompt.
+BR-03 (Fallback Mechanism - Cơ chế dự phòng): Mọi Use Case có sự can thiệp của External APIs (GenAI, TTS) đều phải cấu hình thời gian chờ tối đa (Timeout = 5s). Nếu quá hạn, hệ thống bắt buộc kích hoạt luồng Alternative bằng cách gọi dữ liệu tĩnh từ Database để duy trì Uptime 99.9%.
+BR-04 (Anti-Cheat Gamification): Hệ thống chỉ cộng Melon Points khi thời gian hoàn thành bài học (TimeSpent) vượt qua ngưỡng tối thiểu (ví dụ: > 10 giây/câu hỏi). Nếu trẻ click chọn đáp án quá nhanh (Spam click), hệ thống không ghi nhận điểm để ngăn chặn gian lận chuỗi Streak.

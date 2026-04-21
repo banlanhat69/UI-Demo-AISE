@@ -1,0 +1,63 @@
+{
+  "styles": [
+    "fragments/styles/base.css",
+    "styles/index-overrides.css"
+  ],
+  "auth": "fragments/auth-overlay.html",
+  "container_id": "component-container",
+  "sections": [
+    {
+      "name": "navigation",
+      "path": "fragments/navigation.html"
+    },
+    {
+      "name": "dashboard-hero",
+      "path": "fragments/dashboard-hero.html"
+    },
+    {
+      "name": "learning-path",
+      "path": "fragments/learning-path.html"
+    },
+    {
+      "name": "mini-leaderboard",
+      "path": "fragments/mini-leaderboard.html"
+    },
+    {
+      "name": "bottom-cta",
+      "path": "fragments/bottom-cta.html"
+    },
+    {
+      "name": "hero",
+      "path": "fragments/hero.html"
+    },
+    {
+      "name": "subjects",
+      "path": "fragments/subjects.html"
+    },
+    {
+      "name": "stats-strip",
+      "path": "fragments/stats-strip.html"
+    },
+    {
+      "name": "daily-quest",
+      "path": "fragments/daily-quest.html"
+    },
+    {
+      "name": "quiz",
+      "path": "fragments/quiz.html"
+    },
+    {
+      "name": "leaderboard",
+      "path": "fragments/leaderboard.html"
+    },
+    {
+      "name": "parents-portal",
+      "path": "fragments/parents-portal.html"
+    },
+    {
+      "name": "footer",
+      "path": "fragments/footer.html"
+    }
+  ],
+  "script": "fragments/scripts/base.js"
+}
